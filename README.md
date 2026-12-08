@@ -1,5 +1,10 @@
 # Incung
 
+[![SIL OFL 1.1](https://img.shields.io/badge/license-SIL%20OFL%201.1-2F45E0)](OFL.txt)
+![styles](https://img.shields.io/badge/styles-6%20%C2%B7%20Light%20Regular%20Bold%20%2B%20italic-F3B32B)
+![formats](https://img.shields.io/badge/formats-OTF%20%C2%B7%20TTF%20%C2%B7%20WOFF2-3D6B4E)
+[![Try it live](https://img.shields.io/badge/try%20it-type%20tester-F0563A)](https://ffrizzyy.github.io/incung/)
+
 An open-source font for the **Incung (Kerinci) script**, the traditional script of the Kerinci people of Jambi, Sumatra. Type ordinary Latin letters and the font turns them into Incung syllables.
 
 ![Incung specimen](docs/specimen.png)
@@ -7,6 +12,8 @@ An open-source font for the **Incung (Kerinci) script**, the traditional script 
 - **Try it:** [type tester and syllable chart](https://ffrizzyy.github.io/incung/)
 - **Download:** [latest release](https://github.com/ffrizzyy/incung/releases/latest)
 - **License:** [SIL Open Font License 1.1](OFL.txt), free for personal and commercial use
+
+![The type tester on ffrizzyy.github.io/incung — Latin input rendered as Incung syllables](docs/screenshots/type-tester.jpg)
 
 ## What is in the font
 
