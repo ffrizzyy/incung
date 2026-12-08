@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Incung: an open font for the Kerinci script</title>
+<meta name="description" content="Incung is a free, open-source font for the Incung (Kerinci) script. Type Latin letters and see Incung syllables. Six styles, SIL Open Font License.">
+<meta name="theme-color" content="#E3E9D6">
+<meta property="og:title" content="Incung: an open font for the Kerinci script">
+<meta property="og:description" content="Type Latin letters, get Incung syllables. Six styles, free under the SIL Open Font License.">
+<meta property="og:image" content="https://ffrizzyy.github.io/incung/social-preview.png">
+<style>
+@font-face{font-family:"Incung";src:url("fonts/Incung-Light.woff2") format("woff2");font-weight:300;font-style:normal;font-display:swap}
+@font-face{font-family:"Incung";src:url("fonts/Incung-LightItalic.woff2") format("woff2");font-weight:300;font-style:italic;font-display:swap}
+@font-face{font-family:"Incung";src:url("fonts/Incung-Regular.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Incung";src:url("fonts/Incung-Italic.woff2") format("woff2");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:"Incung";src:url("fonts/Incung-Bold.woff2") format("woff2");font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:"Incung";src:url("fonts/Incung-BoldItalic.woff2") format("woff2");font-weight:700;font-style:italic;font-display:swap}
+
+:root{
+  color-scheme:light dark;
+  --bambu:#E3E9D6;   /* page */
+  --kertas:#F0F3E7;  /* raised surfaces */
+  --tinta:#16221B;   /* text */
+  --lumut:#4B6352;   /* secondary text */
+  --garis:#B3C2AD;   /* rules */
+  --nila:#2D3C8E;    /* links, focus, selected */
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+  --ui:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bambu:#101914;--kertas:#17231C;--tinta:#DDE6D0;--lumut:#9DB5A1;--garis:#2C3D33;--nila:#A5B4FF}
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bambu);color:var(--tinta);font:1.0625rem/1.65 var(--serif)}
+a{color:var(--nila);text-underline-offset:.2em}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--nila);outline-offset:3px;border-radius:2px}
+.wrap{max-width:72rem;margin:0 auto;padding:0 clamp(1rem,4vw,2.5rem)}
+.skip{position:absolute;left:-999px}.skip:focus{left:1rem;top:1rem;background:var(--kertas);padding:.5rem .75rem;z-index:5}
+
+header .wrap{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;flex-wrap:wrap;padding-top:1.25rem;padding-bottom:1.25rem;border-bottom:1px solid var(--garis)}
+.name{font-weight:700;font-size:1.2rem;letter-spacing:.01em}
+.name span{font-weight:400;color:var(--lumut);margin-left:.6rem;font-size:1rem}
+nav{display:flex;gap:1.5rem;font-family:var(--ui);font-size:.95rem}
+
+/* hero tester */
+.hero{padding:clamp(1.5rem,5vw,3.5rem) 0 1.5rem}
+#tester{display:block;width:100%;margin:0;padding:0;border:0;background:transparent;color:var(--tinta);
+  font-family:"Incung",var(--ui);font-size:min(var(--size,176px),21vw);font-weight:400;line-height:1;
+  resize:none;overflow:hidden;min-height:1em;caret-color:var(--nila)}
+#tester::placeholder{color:var(--garis)}
+.hint{margin:.5rem 0 0;color:var(--lumut);font-size:.98rem;max-width:44rem}
+.controls{display:flex;flex-wrap:wrap;gap:1rem 2rem;align-items:center;margin-top:1.5rem;padding-top:1rem;border-top:1px solid var(--garis);font-family:var(--ui);font-size:.9rem}
+.seg{display:inline-flex;border:1px solid var(--garis);border-radius:.4rem;overflow:hidden}
+.seg label{position:relative;cursor:pointer}
+.seg input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.seg span{display:block;padding:.45rem .9rem;border-right:1px solid var(--garis)}
+.seg label:last-child span{border-right:0}
+.seg input:checked+span{background:var(--nila);color:var(--bambu)}
+.seg input:focus-visible+span{outline:3px solid var(--nila);outline-offset:-3px}
+.ctl{display:flex;align-items:center;gap:.6rem}
+.ctl input[type=range]{width:9rem;accent-color:var(--nila)}
+button.plain{font:inherit;font-family:var(--ui);font-size:.9rem;background:none;border:1px solid var(--garis);color:var(--tinta);padding:.45rem .9rem;border-radius:.4rem;cursor:pointer}
+button.plain:hover{border-color:var(--nila)}
+.cta{display:flex;gap:.75rem;flex-wrap:wrap;margin-top:2rem;font-family:var(--ui)}
+.btn{display:inline-block;padding:.7rem 1.2rem;border-radius:.4rem;text-decoration:none;font-weight:600;border:1px solid var(--nila)}
+.btn.main{background:var(--nila);color:var(--bambu)}
+.btn.alt{color:var(--nila)}
+
+section{padding:clamp(2rem,5vw,3.5rem) 0;border-top:1px solid var(--garis)}
+h2{font-size:1.7rem;line-height:1.2;margin:0 0 1rem;font-weight:700}
+h3{font-size:1.1rem;margin:1.5rem 0 .4rem}
+p{margin:0 0 1rem;max-width:40rem}
+.cols{display:grid;grid-template-columns:minmax(0,1fr);gap:2rem 3rem}
+@media (min-width:58rem){.cols{grid-template-columns:minmax(0,22rem) minmax(0,1fr)}}
+dl.rules{margin:0;max-width:40rem}
+dl.rules dt{font-weight:700;margin-top:1rem}
+dl.rules dd{margin:.15rem 0 0}
+code,kbd{font-family:var(--mono);font-size:.9em;background:var(--kertas);padding:.1em .35em;border-radius:.25rem}
+
+/* syllabary */
+.tablewrap{overflow-x:auto;border:1px solid var(--garis);background:var(--kertas);border-radius:.5rem}
+table{border-collapse:collapse;width:100%;min-width:28rem}
+caption{text-align:left;padding:.75rem 1rem;font-family:var(--ui);font-size:.88rem;color:var(--lumut)}
+th,td{border-top:1px solid var(--garis);text-align:center;padding:.35rem .25rem}
+thead th{font-family:var(--ui);font-weight:600;font-size:.85rem;color:var(--lumut)}
+tbody th{font-family:var(--ui);font-weight:600;font-size:.85rem;color:var(--lumut);width:3.5rem}
+.g{display:block;font-family:"Incung";font-size:3rem;line-height:1.15}
+td small{display:block;font-family:var(--ui);font-size:.72rem;color:var(--lumut)}
+
+/* big lines */
+.line{font-family:"Incung";font-size:clamp(2rem,7vw,4.25rem);line-height:1.35;margin:0 0 .5rem;overflow-wrap:anywhere}
+.styles{list-style:none;margin:0;padding:0}
+.styles li{display:grid;grid-template-columns:9rem 1fr;gap:1rem;align-items:center;padding:.4rem 0;border-top:1px solid var(--garis)}
+.styles li:first-child{border-top:0}
+.styles .lbl{font-family:var(--ui);font-size:.88rem;color:var(--lumut)}
+.styles .smp{font-family:"Incung";font-size:clamp(2rem,6vw,3.5rem);line-height:1.3}
+@media (max-width:34rem){.styles li{grid-template-columns:1fr;gap:0}}
+
+pre{margin:0;padding:1rem 1.1rem;background:var(--kertas);border:1px solid var(--garis);border-radius:.5rem;overflow-x:auto;font:.86rem/1.55 var(--mono)}
+.codehead{display:flex;justify-content:space-between;align-items:center;margin:1rem 0 .4rem;font-family:var(--ui);font-size:.9rem}
+.status{color:var(--lumut);min-height:1.2em;font-family:var(--ui);font-size:.85rem}
+details{max-width:40rem;border-top:1px solid var(--garis);padding:.7rem 0}
+details summary{cursor:pointer;font-weight:700}
+details p{margin:.6rem 0 0}
+footer{border-top:1px solid var(--garis);padding:2rem 0 3rem;color:var(--lumut);font-size:.95rem}
+footer p{max-width:46rem}
+noscript p{color:var(--lumut)}
+</style>
+</head>
+<body>
+<a class="skip" href="#guide">Skip to the typing guide</a>
+<header>
+  <div class="wrap">
+    <div class="name">Incung<span>an open font for the Kerinci script</span></div>
+    <nav aria-label="Primary">
+      <a href="#guide">Typing guide</a>
+      <a href="#use">Use it</a>
+      <a href="https://github.com/ffrizzyy/incung">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<div class="wrap">
+  <div class="hero">
+    <label for="tester" class="hint" style="margin:0 0 .25rem;display:block">Type here in Latin letters. Incung syllables appear as you type.</label>
+    <textarea id="tester" rows="1" lang="id" spellcheck="false" autocapitalize="off" autocomplete="off" aria-describedby="hint">incung</textarea>
+    <p class="hint" id="hint">Try <code>halo dunia</code>, <code>kerinci</code>, <code>mbak nggawe</code>, or your own name.</p>
+    <div class="controls">
+      <div class="seg" role="radiogroup" aria-label="Weight">
+        <label><input type="radio" name="w" value="300"><span>Light</span></label>
+        <label><input type="radio" name="w" value="400" checked><span>Regular</span></label>
+        <label><input type="radio" name="w" value="700"><span>Bold</span></label>
+      </div>
+      <label class="ctl"><input type="checkbox" id="ital"> Italic</label>
+      <label class="ctl">Size <input type="range" id="size" min="40" max="260" value="176" aria-label="Size in pixels"></label>
+      <button class="plain" id="reset" type="button">Reset</button>
+    </div>
+    <div class="cta">
+      <a class="btn main" href="https://github.com/ffrizzyy/incung/releases/latest">Download the fonts</a>
+      <a class="btn alt" href="https://github.com/ffrizzyy/incung">View on GitHub</a>
+    </div>
+  </div>
+</div>
+
+<section id="guide">
+<div class="wrap cols">
+  <div>
+    <h2>How to type Incung</h2>
+    <p>Incung is written as syllables. You type ordinary Latin letters, and the font swaps each syllable for its Incung form. Nothing to install except the font itself.</p>
+    <dl class="rules">
+      <dt>Syllables</dt><dd>Type a consonant and a vowel together: <code>ka</code>, <code>ri</code>, <code>mu</code>. Vowels alone are <code>a i u e o</code>.</dd>
+      <dt>Nasal combinations</dt><dd><code>nga</code> <code>nya</code> <code>ngka</code> <code>ngga</code> <code>nca</code> <code>nja</code> <code>nda</code> <code>mba</code> <code>mpa</code> each become one syllable.</dd>
+      <dt>Final consonants</dt><dd>A consonant with no vowel after it shows the bare consonant form, like the last letter of <code>kabar</code>.</dd>
+      <dt>Extra letters</dt><dd><code>kh</code> becomes k, <code>sy</code> becomes s, <code>f</code> and <code>v</code> become p, <code>q</code> becomes k, <code>z</code> becomes s, and <code>x</code> becomes ks. Capitals work like lowercase.</dd>
+      <dt>Numbers and punctuation</dt><dd>Type them as usual. They are drawn in the same monoline style.</dd>
+    </dl>
+  </div>
+  <div>
+    <div class="tablewrap">
+      <table id="syl"><caption>Every syllable in the font, grouped by consonant (not in traditional order).</caption></table>
+    </div>
+    <noscript><p>The syllable chart needs JavaScript.</p></noscript>
+  </div>
+</div>
+</section>
+
+<section>
+<div class="wrap">
+  <h2>Numbers and punctuation</h2>
+  <p>New in 1.1. Digits are tabular, and the quotation marks, brackets, dashes and ellipsis follow the same angular construction as the letters.</p>
+  <p class="line" aria-hidden="true">0123456789</p>
+  <p class="line" aria-hidden="true">. , : ; ! ? - ( ) [ ] / &#8216; &#8217; &#8220; &#8221; &#8211; &#8212; &#8230;</p>
+  <p class="status" style="margin-top:.5rem">Characters shown above: 0 to 9 . , : ; ! ? - ( ) [ ] / &#8216; &#8217; &#8220; &#8221; &#8211; &#8212; &#8230;</p>
+</div>
+</section>
+
+<section>
+<div class="wrap">
+  <h2>Six styles</h2>
+  <p>Light, Regular and Bold, each with an upright and an italic. All six share the same syllables and spacing.</p>
+  <ul class="styles">
+    <li><span class="lbl">Light</span><span class="smp" style="font-weight:300" aria-hidden="true">kerinci jambi</span></li>
+    <li><span class="lbl">Light Italic</span><span class="smp" style="font-weight:300;font-style:italic" aria-hidden="true">kerinci jambi</span></li>
+    <li><span class="lbl">Regular</span><span class="smp" aria-hidden="true">kerinci jambi</span></li>
+    <li><span class="lbl">Italic</span><span class="smp" style="font-style:italic" aria-hidden="true">kerinci jambi</span></li>
+    <li><span class="lbl">Bold</span><span class="smp" style="font-weight:700" aria-hidden="true">kerinci jambi</span></li>
+    <li><span class="lbl">Bold Italic</span><span class="smp" style="font-weight:700;font-style:italic" aria-hidden="true">kerinci jambi</span></li>
+  </ul>
+  <p class="status">Each sample is the Latin text <em>kerinci jambi</em> set in Incung.</p>
+</div>
+</section>
+
+<section id="use">
+<div class="wrap">
+  <h2>Use it</h2>
+  <div class="cols">
+    <div>
+      <h3>On your computer</h3>
+      <p>Download the latest release, open the <code>otf</code> folder (or <code>ttf</code> if your software prefers it) and install the fonts. On Windows, right-click and choose Install. On macOS, double-click and choose Install Font.</p>
+      <p>Your software needs to apply OpenType ligatures for the syllables to form. Browsers and most design tools do. In Microsoft Word, open Font, then Advanced, and set Ligatures to Standard Only.</p>
+      <h3>On a website</h3>
+      <p>Copy the WOFF2 files from the <code>webfonts</code> folder, or load them from the CDN below. Avoid <code>letter-spacing</code> on Incung text, because browsers turn ligatures off when it is set.</p>
+    </div>
+    <div>
+      <div class="codehead"><span>CSS</span><button class="plain" id="copy" type="button">Copy CSS</button></div>
+      <pre><code id="css">@font-face {
+  font-family: "Incung";
+  src: url("https://cdn.jsdelivr.net/gh/ffrizzyy/incung@v1.1.0/fonts/webfonts/Incung-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+.aksara {
+  font-family: "Incung", sans-serif;
+}</code></pre>
+      <p class="status" id="copied" role="status" aria-live="polite"></p>
+      <p>Light is weight 300 and Bold is 700. Add matching <code>@font-face</code> blocks for the italics with <code>font-style: italic</code>.</p>
+    </div>
+  </div>
+
+  <details>
+    <summary>Why does copied text look like Latin letters?</summary>
+    <p>Incung is not yet part of the Unicode Standard, so there are no official Incung characters to type. This font reads your Latin letters and substitutes Incung glyphs for them. The text underneath is still Latin, which keeps it searchable and easy to type, but it only looks like Incung where this font is used.</p>
+    <p>Every glyph is also available at a Private Use code point, U+E000 to U+E092. These display as Incung in any app that lets you choose this font, without relying on ligatures. The full table is in <a href="https://github.com/ffrizzyy/incung/blob/main/ENCODING.md">ENCODING.md</a>.</p>
+  </details>
+  <details>
+    <summary>Can I use it commercially?</summary>
+    <p>Yes. Incung is licensed under the SIL Open Font License 1.1. You can use it in print, products, apps and websites, modify it, and share it, as long as the fonts are not sold on their own and the license travels with them.</p>
+  </details>
+</div>
+</section>
+</main>
+
+<footer>
+<div class="wrap">
+  <p>Incung 1.1.0, by Muhammad Farrel Al-Wafi Frizzy. Free under the <a href="https://github.com/ffrizzyy/incung/blob/main/OFL.txt">SIL Open Font License 1.1</a>. Source and issue tracker on <a href="https://github.com/ffrizzyy/incung">GitHub</a>. Corrections to the letterforms from readers and writers of Incung are very welcome.</p>
+</div>
+</footer>
+
+<script>
+(function(){
+  var t=document.getElementById('tester'), root=document.documentElement;
+  var DEFAULT_TEXT='incung', DEFAULT_SIZE=176;
+  function fit(){t.style.height='auto';t.style.height=t.scrollHeight+'px'}
+  t.addEventListener('input',fit);
+  window.addEventListener('resize',fit);
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
+  fit();
+
+  document.querySelectorAll('input[name=w]').forEach(function(r){
+    r.addEventListener('change',function(){t.style.fontWeight=r.value;fit()});
+  });
+  var ital=document.getElementById('ital');
+  ital.addEventListener('change',function(){t.style.fontStyle=ital.checked?'italic':'normal';fit()});
+  var size=document.getElementById('size');
+  size.addEventListener('input',function(){t.style.setProperty('--size',size.value+'px');fit()});
+  document.getElementById('reset').addEventListener('click',function(){
+    t.value=DEFAULT_TEXT;t.style.fontWeight='400';t.style.fontStyle='normal';
+    t.style.setProperty('--size',DEFAULT_SIZE+'px');size.value=DEFAULT_SIZE;ital.checked=false;
+    document.querySelector('input[name=w][value="400"]').checked=true;fit();
+  });
+
+  // syllable chart
+  var V=['a','i','u','e','o'];
+  var C=['k','g','ng','t','d','n','p','b','m','c','j','ny','s','y','r','l','w','h','ngk','ngg','nc','nj','nd','mb','mp'];
+  var tbl=document.getElementById('syl');
+  var thead=document.createElement('thead'), hr=document.createElement('tr');
+  hr.appendChild(document.createElement('td'));
+  V.forEach(function(v){var th=document.createElement('th');th.scope='col';th.textContent=v;hr.appendChild(th)});
+  thead.appendChild(hr);tbl.appendChild(thead);
+  var tb=document.createElement('tbody');
+  function row(label,syllables){
+    var tr=document.createElement('tr'),th=document.createElement('th');
+    th.scope='row';th.textContent=label;tr.appendChild(th);
+    syllables.forEach(function(s){
+      var td=document.createElement('td'),g=document.createElement('span'),sm=document.createElement('small');
+      g.className='g';g.setAttribute('aria-hidden','true');g.textContent=s;sm.textContent=s;
+      td.appendChild(g);td.appendChild(sm);tr.appendChild(td);
+    });
+    tb.appendChild(tr);
+  }
+  row('vowel',V);
+  C.forEach(function(c){row(c,V.map(function(v){return c+v}))});
+  tbl.appendChild(tb);
+
+  // copy css
+  var copy=document.getElementById('copy'),msg=document.getElementById('copied'),css=document.getElementById('css');
+  copy.addEventListener('click',function(){
+    function done(m){msg.textContent=m;setTimeout(function(){msg.textContent=''},2500)}
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(css.textContent).then(function(){done('CSS copied.')},function(){done('Select the code and copy it with Ctrl+C.')});
+    }else{
+      var r=document.createRange();r.selectNodeContents(css);var s=getSelection();s.removeAllRanges();s.addRange(r);done('Selected. Press Ctrl+C to copy.');
+    }
+  });
+})();
+</script>
+</body>
+</html>

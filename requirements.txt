@@ -1,0 +1,4 @@
+fonttools>=4.50
+brotli
+shapely>=2.0
+skia-pathops

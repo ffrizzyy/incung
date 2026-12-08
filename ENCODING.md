@@ -1,0 +1,162 @@
+# Encoding
+
+Incung has no assigned Unicode block at the time of this release. This font therefore works in two ways:
+
+1. **Latin typing.** Type ordinary Latin letters. OpenType substitution (`liga`, `calt`, `clig`, `rlig`, `ccmp`) turns them into Incung syllables.
+2. **Private Use code points.** Every glyph is also encoded at U+E000 to U+E092. These show as Incung wherever this font is chosen, without relying on ligatures.
+
+Private Use code points mean nothing to other fonts or programs, so text using them is only readable with this font. Prefer Latin typing for text you want to keep searchable.
+
+| Code point | Reading | Glyph name |
+|---|---|---|
+| U+E000 | `a` | `inc.pua.a` |
+| U+E001 | `i` | `inc.pua.i` |
+| U+E002 | `u` | `inc.pua.u` |
+| U+E003 | `e` | `inc.pua.e` |
+| U+E004 | `o` | `inc.pua.o` |
+| U+E005 | `ngka` | `inc.ngka` |
+| U+E006 | `ngki` | `inc.ngki` |
+| U+E007 | `ngku` | `inc.ngku` |
+| U+E008 | `ngke` | `inc.ngke` |
+| U+E009 | `ngko` | `inc.ngko` |
+| U+E00A | `ngga` | `inc.ngga` |
+| U+E00B | `nggi` | `inc.nggi` |
+| U+E00C | `nggu` | `inc.nggu` |
+| U+E00D | `ngge` | `inc.ngge` |
+| U+E00E | `nggo` | `inc.nggo` |
+| U+E00F | `nca` | `inc.nca` |
+| U+E010 | `nci` | `inc.nci` |
+| U+E011 | `ncu` | `inc.ncu` |
+| U+E012 | `nce` | `inc.nce` |
+| U+E013 | `nco` | `inc.nco` |
+| U+E014 | `nja` | `inc.nja` |
+| U+E015 | `nji` | `inc.nji` |
+| U+E016 | `nju` | `inc.nju` |
+| U+E017 | `nje` | `inc.nje` |
+| U+E018 | `njo` | `inc.njo` |
+| U+E019 | `nda` | `inc.nda` |
+| U+E01A | `ndi` | `inc.ndi` |
+| U+E01B | `ndu` | `inc.ndu` |
+| U+E01C | `nde` | `inc.nde` |
+| U+E01D | `ndo` | `inc.ndo` |
+| U+E01E | `mba` | `inc.mba` |
+| U+E01F | `mbi` | `inc.mbi` |
+| U+E020 | `mbu` | `inc.mbu` |
+| U+E021 | `mbe` | `inc.mbe` |
+| U+E022 | `mbo` | `inc.mbo` |
+| U+E023 | `mpa` | `inc.mpa` |
+| U+E024 | `mpi` | `inc.mpi` |
+| U+E025 | `mpu` | `inc.mpu` |
+| U+E026 | `mpe` | `inc.mpe` |
+| U+E027 | `mpo` | `inc.mpo` |
+| U+E028 | `nga` | `inc.nga` |
+| U+E029 | `ngi` | `inc.ngi` |
+| U+E02A | `ngu` | `inc.ngu` |
+| U+E02B | `nge` | `inc.nge` |
+| U+E02C | `ngo` | `inc.ngo` |
+| U+E02D | `nya` | `inc.nya` |
+| U+E02E | `nyi` | `inc.nyi` |
+| U+E02F | `nyu` | `inc.nyu` |
+| U+E030 | `nye` | `inc.nye` |
+| U+E031 | `nyo` | `inc.nyo` |
+| U+E032 | `ka` | `inc.ka` |
+| U+E033 | `ki` | `inc.ki` |
+| U+E034 | `ku` | `inc.ku` |
+| U+E035 | `ke` | `inc.ke` |
+| U+E036 | `ko` | `inc.ko` |
+| U+E037 | `ga` | `inc.ga` |
+| U+E038 | `gi` | `inc.gi` |
+| U+E039 | `gu` | `inc.gu` |
+| U+E03A | `ge` | `inc.ge` |
+| U+E03B | `go` | `inc.go` |
+| U+E03C | `ha` | `inc.ha` |
+| U+E03D | `hi` | `inc.hi` |
+| U+E03E | `hu` | `inc.hu` |
+| U+E03F | `he` | `inc.he` |
+| U+E040 | `ho` | `inc.ho` |
+| U+E041 | `ca` | `inc.ca` |
+| U+E042 | `ci` | `inc.ci` |
+| U+E043 | `cu` | `inc.cu` |
+| U+E044 | `ce` | `inc.ce` |
+| U+E045 | `co` | `inc.co` |
+| U+E046 | `ja` | `inc.ja` |
+| U+E047 | `ji` | `inc.ji` |
+| U+E048 | `ju` | `inc.ju` |
+| U+E049 | `je` | `inc.je` |
+| U+E04A | `jo` | `inc.jo` |
+| U+E04B | `ya` | `inc.ya` |
+| U+E04C | `yi` | `inc.yi` |
+| U+E04D | `yu` | `inc.yu` |
+| U+E04E | `ye` | `inc.ye` |
+| U+E04F | `yo` | `inc.yo` |
+| U+E050 | `ta` | `inc.ta` |
+| U+E051 | `ti` | `inc.ti` |
+| U+E052 | `tu` | `inc.tu` |
+| U+E053 | `te` | `inc.te` |
+| U+E054 | `to` | `inc.to` |
+| U+E055 | `da` | `inc.da` |
+| U+E056 | `di` | `inc.di` |
+| U+E057 | `du` | `inc.du` |
+| U+E058 | `de` | `inc.de` |
+| U+E059 | `do` | `inc.do` |
+| U+E05A | `na` | `inc.na` |
+| U+E05B | `ni` | `inc.ni` |
+| U+E05C | `nu` | `inc.nu` |
+| U+E05D | `ne` | `inc.ne` |
+| U+E05E | `no` | `inc.no` |
+| U+E05F | `la` | `inc.la` |
+| U+E060 | `li` | `inc.li` |
+| U+E061 | `lu` | `inc.lu` |
+| U+E062 | `le` | `inc.le` |
+| U+E063 | `lo` | `inc.lo` |
+| U+E064 | `ra` | `inc.ra` |
+| U+E065 | `ri` | `inc.ri` |
+| U+E066 | `ru` | `inc.ru` |
+| U+E067 | `re` | `inc.re` |
+| U+E068 | `ro` | `inc.ro` |
+| U+E069 | `wa` | `inc.wa` |
+| U+E06A | `wi` | `inc.wi` |
+| U+E06B | `wu` | `inc.wu` |
+| U+E06C | `we` | `inc.we` |
+| U+E06D | `wo` | `inc.wo` |
+| U+E06E | `sa` | `inc.sa` |
+| U+E06F | `si` | `inc.si` |
+| U+E070 | `su` | `inc.su` |
+| U+E071 | `se` | `inc.se` |
+| U+E072 | `so` | `inc.so` |
+| U+E073 | `pa` | `inc.pa` |
+| U+E074 | `pi` | `inc.pi` |
+| U+E075 | `pu` | `inc.pu` |
+| U+E076 | `pe` | `inc.pe` |
+| U+E077 | `po` | `inc.po` |
+| U+E078 | `ba` | `inc.ba` |
+| U+E079 | `bi` | `inc.bi` |
+| U+E07A | `bu` | `inc.bu` |
+| U+E07B | `be` | `inc.be` |
+| U+E07C | `bo` | `inc.bo` |
+| U+E07D | `ma` | `inc.ma` |
+| U+E07E | `mi` | `inc.mi` |
+| U+E07F | `mu` | `inc.mu` |
+| U+E080 | `me` | `inc.me` |
+| U+E081 | `mo` | `inc.mo` |
+| U+E082 | `b` | `inc.pua.b` |
+| U+E083 | `c` | `inc.pua.c` |
+| U+E084 | `d` | `inc.pua.d` |
+| U+E085 | `g` | `inc.pua.g` |
+| U+E086 | `h` | `inc.pua.h` |
+| U+E087 | `j` | `inc.pua.j` |
+| U+E088 | `k` | `inc.pua.k` |
+| U+E089 | `l` | `inc.pua.l` |
+| U+E08A | `m` | `inc.pua.m` |
+| U+E08B | `n` | `inc.pua.n` |
+| U+E08C | `ng` | `inc.ng` |
+| U+E08D | `p` | `inc.pua.p` |
+| U+E08E | `r` | `inc.pua.r` |
+| U+E08F | `s` | `inc.pua.s` |
+| U+E090 | `t` | `inc.pua.t` |
+| U+E091 | `w` | `inc.pua.w` |
+| U+E092 | `y` | `inc.pua.y` |
+
+## Added in 1.1
+
+Digits and punctuation use standard Unicode code points: `0-9 . , : ; ! ? - ( ) [ ] / ' " ·` plus U+2010, U+2011, U+2013, U+2014, U+2018, U+2019, U+201C, U+201D and U+2026.
