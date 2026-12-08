@@ -31,7 +31,7 @@ Your software needs to apply OpenType ligatures for the syllables to form. Web b
 | a consonant with no vowel (the *r* in `kabar`) | the bare consonant form |
 | `kh` `sy` `f` `v` `q` `z` `x` | k, s, p, p, k, s, and ks |
 
-Capitals behave like lowercase, and spaces, digits and punctuation work as usual.
+A consonant directly before `ci` keeps its bare form: `kerinci` reads ke-ri-n-ci, not ke-ri-nci. Capitals behave like lowercase, and spaces, digits and punctuation work as usual.
 
 ## Use on the web
 
@@ -50,7 +50,7 @@ Capitals behave like lowercase, and spaces, digits and punctuation work as usual
 Light is weight 300 and Bold is 700. Add `font-style: italic` blocks for the italics. Avoid `letter-spacing` on Incung text, because browsers turn ligatures off when it is set. You can also load the files straight from this repository through jsDelivr:
 
 ```
-https://cdn.jsdelivr.net/gh/ffrizzyy/incung@v1.1.0/fonts/webfonts/Incung-Regular.woff2
+https://cdn.jsdelivr.net/gh/ffrizzyy/incung@v1.1.1/fonts/webfonts/Incung-Regular.woff2
 ```
 
 ## Encoding and Unicode

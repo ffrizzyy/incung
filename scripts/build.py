@@ -85,6 +85,24 @@ def add_glyph(font, name, rings, adv):
     gdef = font["GDEF"].table
     gdef.GlyphClassDef.classDefs[name] = 1  # base glyph
 
+NCI_LIGATURE = ("inc.n", "inc.c", "inc.i")
+
+def drop_ligature(font, components):
+    """Remove one ligature rule, e.g. n+c+i -> nci, so the sequence decomposes."""
+    if "GSUB" not in font:
+        return
+    for lookup in font["GSUB"].table.LookupList.Lookup:
+        if lookup.LookupType != 4:
+            continue
+        for st in lookup.SubTable:
+            for first in list(st.ligatures):
+                kept = [l for l in st.ligatures[first]
+                        if (first,) + tuple(l.Component) != components]
+                if kept:
+                    st.ligatures[first] = kept
+                else:
+                    del st.ligatures[first]
+
 def add_punct_and_digits(font, w, italic):
     for name, (cps, dw, sb, strokes) in GLYPHS.items():
         adv = dw + MAX_W + 2 * sb
@@ -109,9 +127,10 @@ def write_metadata(font, suffix):
     wkey, italic, sub = STYLES[suffix]
     fam = CFG["family"]
     ps = f"{fam}-{suffix}"
-    ver = CFG["version"].rsplit(".", 1)[0]            # 1.1.0 -> 1.1
-    major, minor = ver.split(".")
-    ver_str = f"{int(major)}.{int(minor) * 100:03d}"   # 1.1 -> 1.100
+    parts = [int(p) for p in CFG["version"].split(".")]
+    major, minor = parts[0], parts[1]
+    patch = parts[2] if len(parts) > 2 else 0
+    ver_str = f"{major}.{minor * 100 + patch:03d}"     # 1.1.1 -> 1.101
     copyright_ = f"Copyright {CFG['year']} The {fam} Project Authors ({CFG['repo_url']})"
     light = wkey == "Light"
     legacy_family = f"{fam} Light" if light else fam
@@ -136,7 +155,7 @@ def write_metadata(font, suffix):
         set_name(font, 17, sub)
     else:
         drop_name(font, 16); drop_name(font, 17)
-    font["head"].fontRevision = float(ver)
+    font["head"].fontRevision = float(ver_str)
     font["OS/2"].achVendID = CFG["vendor_id"].ljust(4)[:4]
     font["OS/2"].fsType = 0
 
@@ -185,6 +204,7 @@ def main():
     for suffix, (wkey, italic, _) in STYLES.items():
         src = SRC / f"Incung-{suffix}.otf"
         font = TTFont(src)
+        drop_ligature(font, NCI_LIGATURE)
         add_punct_and_digits(font, STROKE[wkey], italic)
         write_metadata(font, suffix)
         font["OS/2"].recalcAvgCharWidth(font)

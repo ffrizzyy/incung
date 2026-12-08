@@ -2,6 +2,14 @@
 
 All notable changes to Incung are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/), and versions follow [Semantic Versioning](https://semver.org/).
 
+## [1.1.1] - 2026-12-08
+
+### Fixed
+- Typing `nci` no longer collapses into the single `nca`-series syllable. It now shapes as the bare *n* followed by *ci*, so `kerinci` (and `KERINCI`) reads ke-ri-n-ci. The `nca`, `nce`, `ncu` and `nco` ligatures are unchanged.
+
+### Changed
+- Version string is now `1.101`, matching the font revision.
+
 ## [1.1.0] - 2026-12-08
 
 ### Added
