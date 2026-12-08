@@ -2,6 +2,14 @@
 
 All notable changes to Incung are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/), and versions follow [Semantic Versioning](https://semver.org/).
 
+## [1.1.2] - 2026-12-08
+
+### Changed
+- Letter spacing is proportional now: each syllable advances by its ink width plus two 45-unit sidebearings, so every gap between syllables is 90 units. Before, every glyph advanced 1981 units and the gaps ranged from 76 to 759.
+- The word space is 150 units, giving a 240-unit gap between words.
+- The font description metadata now includes the designer's contact address.
+- Version string is now `1.102`, matching the font revision.
+
 ## [1.1.1] - 2026-12-08
 
 ### Fixed

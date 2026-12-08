@@ -19,6 +19,8 @@ from fontTools.ttLib import TTFont, newTable
 from fontTools.pens.t2CharStringPen import T2CharStringPen
 from fontTools.pens.cu2quPen import Cu2QuPen
 from fontTools.pens.ttGlyphPen import TTGlyphPen
+from fontTools.pens.boundsPen import BoundsPen
+from fontTools.pens.transformPen import TransformPen
 from fontTools.ttLib.removeOverlaps import removeOverlaps
 
 sys.path.insert(0, str(Path(__file__).parent))
@@ -87,6 +89,41 @@ def add_glyph(font, name, rings, adv):
 
 NCI_LIGATURE = ("inc.n", "inc.c", "inc.i")
 
+SPACING_GAP = 90       # ink gap between adjacent syllables, design units
+SPACING_SB = 45        # sidebearing on each side after normalisation
+SPACE_ADV = 150        # word space; with both sidebearings this gives a 240-unit gap
+
+def normalize_spacing(font):
+    """Give every letter a proportional advance: ink width plus two even sidebearings.
+
+    The source letters all advance 1981 units, which leaves uneven gaps (76 to 759)
+    between neighbouring glyphs. Redrawing each outline shifted so the ink starts at
+    SPACING_SB and advancing by ink width + 2 * SPACING_SB makes every gap identical.
+    """
+    top = font["CFF "].cff.topDictIndex[0]
+    chars = top.CharStrings
+    gs = font.getGlyphSet()
+    for name in list(chars.charStrings):
+        if not name.startswith("inc."):
+            continue
+        adv, _ = font["hmtx"].metrics[name]
+        if not adv:
+            continue
+        bp = BoundsPen(gs)
+        gs[name].draw(bp)
+        if bp.bounds is None:
+            continue
+        xmin, _, xmax, _ = bp.bounds
+        dx = SPACING_SB - xmin
+        new_adv = round((xmax - xmin) + 2 * SPACING_SB)
+        pen = T2CharStringPen(new_adv, None)
+        gs[name].draw(TransformPen(pen, (1, 0, 0, 1, dx, 0)))
+        chars.charStringsIndex[chars.charStrings[name]] = pen.getCharString(
+            private=top.Private, globalSubrs=top.GlobalSubrs)
+        font["hmtx"].metrics[name] = (new_adv, round(xmin + dx))
+    if "space" in font["hmtx"].metrics:
+        font["hmtx"].metrics["space"] = (SPACE_ADV, font["hmtx"].metrics["space"][1])
+
 def drop_ligature(font, components):
     """Remove one ligature rule, e.g. n+c+i -> nci, so the sequence decomposes."""
     if "GSUB" not in font:
@@ -130,7 +167,7 @@ def write_metadata(font, suffix):
     parts = [int(p) for p in CFG["version"].split(".")]
     major, minor = parts[0], parts[1]
     patch = parts[2] if len(parts) > 2 else 0
-    ver_str = f"{major}.{minor * 100 + patch:03d}"     # 1.1.1 -> 1.101
+    ver_str = f"{major}.{minor * 100 + patch:03d}"     # 1.1.2 -> 1.102
     copyright_ = f"Copyright {CFG['year']} The {fam} Project Authors ({CFG['repo_url']})"
     light = wkey == "Light"
     legacy_family = f"{fam} Light" if light else fam
@@ -145,7 +182,8 @@ def write_metadata(font, suffix):
     set_name(font, 8, CFG["designer"])
     set_name(font, 9, CFG["designer"])
     set_name(font, 10, "Incung (Kerinci) script. Type Latin text to get Incung syllables through "
-                       "OpenType substitution; glyphs are also encoded at U+E000. Includes digits and punctuation.")
+                       "OpenType substitution; glyphs are also encoded at U+E000. Includes digits and punctuation. "
+                       f"Contact: {CFG['designer_email']}, {CFG['designer_phone']}.")
     set_name(font, 11, CFG["repo_url"])
     set_name(font, 12, CFG["designer_url"])
     set_name(font, 13, LICENSE_TEXT)
@@ -205,6 +243,7 @@ def main():
         src = SRC / f"Incung-{suffix}.otf"
         font = TTFont(src)
         drop_ligature(font, NCI_LIGATURE)
+        normalize_spacing(font)
         add_punct_and_digits(font, STROKE[wkey], italic)
         write_metadata(font, suffix)
         font["OS/2"].recalcAvgCharWidth(font)
