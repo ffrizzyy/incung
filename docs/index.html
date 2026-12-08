@@ -4,8 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Incung: an open font for the Kerinci script</title>
-<meta name="description" content="Incung is a free, open-source font for the Incung (Kerinci) script. Type Latin letters and see Incung syllables. Six styles, SIL Open Font License.">
-<meta name="theme-color" content="#E3E9D6">
+<meta name="description" content="Incung is a free, open-source font for the Incung (Kerinci) script. Type Latin letters, see Incung syllables. Six styles, SIL Open Font License.">
+<meta name="theme-color" content="#F7F1E1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0F1209" media="(prefers-color-scheme: dark)">
 <meta property="og:title" content="Incung: an open font for the Kerinci script">
 <meta property="og:description" content="Type Latin letters, get Incung syllables. Six styles, free under the SIL Open Font License.">
 <meta property="og:image" content="https://ffrizzyy.github.io/incung/social-preview.png">
@@ -18,286 +19,588 @@
 @font-face{font-family:"Incung";src:url("fonts/Incung-BoldItalic.woff2") format("woff2");font-weight:700;font-style:italic;font-display:swap}
 
 :root{
-  color-scheme:light dark;
-  --bambu:#E3E9D6;   /* page */
-  --kertas:#F0F3E7;  /* raised surfaces */
-  --tinta:#16221B;   /* text */
-  --lumut:#4B6352;   /* secondary text */
-  --garis:#B3C2AD;   /* rules */
-  --nila:#2D3C8E;    /* links, focus, selected */
-  --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
-  --ui:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --paper:#F7F1E1; --card:#FFFDF4; --ink:#211E15; --muted:#6D6553;
+  --line:#DED3B8; --nila:#2F45E0; --coral:#F0563A; --gold:#F3B32B; --moss:#3D6B4E;
+  --display:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+  --ui:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",sans-serif;
+  --r:16px;
 }
-@media (prefers-color-scheme:dark){
-  :root{--bambu:#101914;--kertas:#17231C;--tinta:#DDE6D0;--lumut:#9DB5A1;--garis:#2C3D33;--nila:#A5B4FF}
+[data-theme="dark"]{
+  --paper:#0F1209; --card:#191D11; --ink:#F2ECD8; --muted:#A69E86;
+  --line:#2C3220; --nila:#91A4FF; --coral:#FF8161; --gold:#F2C14E; --moss:#8FBE9C;
 }
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bambu);color:var(--tinta);font:1.0625rem/1.65 var(--serif)}
-a{color:var(--nila);text-underline-offset:.2em}
-a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--nila);outline-offset:3px;border-radius:2px}
-.wrap{max-width:72rem;margin:0 auto;padding:0 clamp(1rem,4vw,2.5rem)}
-.skip{position:absolute;left:-999px}.skip:focus{left:1rem;top:1rem;background:var(--kertas);padding:.5rem .75rem;z-index:5}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0; color:var(--ink); font:1.0625rem/1.6 var(--ui);
+  background:
+    radial-gradient(60rem 40rem at 88% -12%, rgba(243,179,43,.22), transparent 62%),
+    radial-gradient(52rem 36rem at -12% 18%, rgba(47,69,224,.12), transparent 60%),
+    var(--paper);
+  overflow-x:hidden;
+}
+a{color:inherit}
+::selection{background:var(--gold);color:#211E15}
+:focus-visible{outline:3px solid var(--nila);outline-offset:3px;border-radius:6px}
+.skip{position:absolute;left:-999px}
+.skip:focus{left:1rem;top:1rem;background:var(--card);border:2px solid var(--ink);padding:.5rem .8rem;z-index:99}
+.wrap{max-width:76rem;margin:0 auto;padding:0 clamp(1rem,4vw,2.5rem)}
+svg.i{width:1.25rem;height:1.25rem;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 
-header .wrap{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;flex-wrap:wrap;padding-top:1.25rem;padding-bottom:1.25rem;border-bottom:1px solid var(--garis)}
-.name{font-weight:700;font-size:1.2rem;letter-spacing:.01em}
-.name span{font-weight:400;color:var(--lumut);margin-left:.6rem;font-size:1rem}
-nav{display:flex;gap:1.5rem;font-family:var(--ui);font-size:.95rem}
+/* ---------- floating glyphs ---------- */
+.floaties{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.f{position:absolute;font-family:"Incung";color:var(--ink);opacity:.05;line-height:1;
+  font-size:clamp(7rem,18vw,15rem);animation:drift var(--d,15s) ease-in-out infinite alternate;
+  transform:rotate(var(--r,-8deg))}
+@keyframes drift{
+  from{transform:translate(0,0) rotate(var(--r,-8deg))}
+  to{transform:translate(var(--dx,28px),var(--dy,-30px)) rotate(calc(var(--r,-8deg) + 12deg))}
+}
+main,header,footer{position:relative;z-index:1}
 
-/* hero tester */
-.hero{padding:clamp(1.5rem,5vw,3.5rem) 0 1.5rem}
-#tester{display:block;width:100%;margin:0;padding:0;border:0;background:transparent;color:var(--tinta);
-  font-family:"Incung",var(--ui);font-size:min(var(--size,176px),21vw);font-weight:400;line-height:1;
-  resize:none;overflow:hidden;min-height:1em;caret-color:var(--nila)}
-#tester::placeholder{color:var(--garis)}
-.hint{margin:.5rem 0 0;color:var(--lumut);font-size:.98rem;max-width:44rem}
-.controls{display:flex;flex-wrap:wrap;gap:1rem 2rem;align-items:center;margin-top:1.5rem;padding-top:1rem;border-top:1px solid var(--garis);font-family:var(--ui);font-size:.9rem}
-.seg{display:inline-flex;border:1px solid var(--garis);border-radius:.4rem;overflow:hidden}
-.seg label{position:relative;cursor:pointer}
-.seg input{position:absolute;opacity:0;inset:0;cursor:pointer}
-.seg span{display:block;padding:.45rem .9rem;border-right:1px solid var(--garis)}
-.seg label:last-child span{border-right:0}
-.seg input:checked+span{background:var(--nila);color:var(--bambu)}
-.seg input:focus-visible+span{outline:3px solid var(--nila);outline-offset:-3px}
-.ctl{display:flex;align-items:center;gap:.6rem}
-.ctl input[type=range]{width:9rem;accent-color:var(--nila)}
-button.plain{font:inherit;font-family:var(--ui);font-size:.9rem;background:none;border:1px solid var(--garis);color:var(--tinta);padding:.45rem .9rem;border-radius:.4rem;cursor:pointer}
-button.plain:hover{border-color:var(--nila)}
-.cta{display:flex;gap:.75rem;flex-wrap:wrap;margin-top:2rem;font-family:var(--ui)}
-.btn{display:inline-block;padding:.7rem 1.2rem;border-radius:.4rem;text-decoration:none;font-weight:600;border:1px solid var(--nila)}
-.btn.main{background:var(--nila);color:var(--bambu)}
-.btn.alt{color:var(--nila)}
+/* ---------- header ---------- */
+header{position:sticky;top:0;z-index:20;border-bottom:2px solid var(--ink);
+  background:rgba(247,241,225,.8);backdrop-filter:blur(10px)}
+[data-theme="dark"] header{background:rgba(15,18,9,.78)}
+.headin{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.65rem clamp(1rem,4vw,2.5rem)}
+.brand{display:flex;align-items:center;gap:.65rem;text-decoration:none}
+.logo{width:2.3rem;height:2.3rem;display:grid;place-items:center;border:2px solid var(--ink);
+  border-radius:11px;background:var(--gold);box-shadow:3px 3px 0 var(--ink);
+  font-family:"Incung";font-size:1.2rem;line-height:1;transform:rotate(-5deg);
+  transition:transform .3s cubic-bezier(.2,1.8,.4,1)}
+.brand:hover .logo{transform:rotate(6deg) scale(1.08)}
+.brand b{font-family:var(--display);font-size:1.3rem;letter-spacing:-.01em}
+.vtag{font:600 .62rem/1 var(--ui);letter-spacing:.06em;border:1.5px solid var(--line);
+  border-radius:999px;padding:.22rem .5rem;color:var(--muted)}
+.hactions{display:flex;align-items:center;gap:.5rem}
+.ibtn{width:2.7rem;height:2.7rem;display:grid;place-items:center;border:2px solid var(--ink);
+  border-radius:50%;background:var(--card);color:var(--ink);cursor:pointer;
+  transition:transform .25s cubic-bezier(.2,1.6,.4,1),background .25s}
+.ibtn:hover{transform:translateY(-2px) rotate(-8deg);background:var(--gold)}
+.ibtn:active{transform:scale(.92)}
 
-section{padding:clamp(2rem,5vw,3.5rem) 0;border-top:1px solid var(--garis)}
-h2{font-size:1.7rem;line-height:1.2;margin:0 0 1rem;font-weight:700}
-h3{font-size:1.1rem;margin:1.5rem 0 .4rem}
-p{margin:0 0 1rem;max-width:40rem}
-.cols{display:grid;grid-template-columns:minmax(0,1fr);gap:2rem 3rem}
-@media (min-width:58rem){.cols{grid-template-columns:minmax(0,22rem) minmax(0,1fr)}}
-dl.rules{margin:0;max-width:40rem}
-dl.rules dt{font-weight:700;margin-top:1rem}
-dl.rules dd{margin:.15rem 0 0}
-code,kbd{font-family:var(--mono);font-size:.9em;background:var(--kertas);padding:.1em .35em;border-radius:.25rem}
+/* ---------- hero ---------- */
+.hero{padding:clamp(2rem,6vw,4.5rem) 0 clamp(1.5rem,4vw,2.5rem)}
+.hero-grid{display:grid;gap:clamp(1.5rem,4vw,3rem);grid-template-columns:minmax(0,1fr)}
+@media(min-width:62rem){.hero-grid{grid-template-columns:minmax(0,1.2fr) minmax(17rem,.8fr);align-items:start}}
+.title{font-family:var(--display);font-weight:700;font-size:clamp(4.2rem,14vw,9rem);
+  line-height:.88;letter-spacing:-.035em;margin:0 0 .3rem;display:flex}
+.title span{display:inline-block;transition:transform .3s cubic-bezier(.2,1.8,.4,1)}
+.title span:nth-child(odd){transform:rotate(-1.2deg)}
+.title span:hover{transform:translateY(-12px) rotate(-7deg)}
+.title span:nth-child(even):hover{transform:translateY(-12px) rotate(7deg)}
+.underline{display:block;width:min(20rem,62%);margin:-.4rem 0 .8rem}
+.underline path{stroke:var(--coral);stroke-width:10;fill:none;stroke-linecap:round;
+  stroke-dasharray:420;stroke-dashoffset:420;animation:draw 1.1s .35s cubic-bezier(.6,0,.2,1) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.lede{margin:0 0 1.4rem;font-size:clamp(1.05rem,2.4vw,1.35rem);color:var(--muted)}
+.lede b{color:var(--ink)}
+.lede .sw{display:inline-block;color:var(--nila);font-weight:700;animation:sway 3.2s ease-in-out infinite}
+@keyframes sway{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
 
-/* syllabary */
-.tablewrap{overflow-x:auto;border:1px solid var(--garis);background:var(--kertas);border-radius:.5rem}
-table{border-collapse:collapse;width:100%;min-width:28rem}
-caption{text-align:left;padding:.75rem 1rem;font-family:var(--ui);font-size:.88rem;color:var(--lumut)}
-th,td{border-top:1px solid var(--garis);text-align:center;padding:.35rem .25rem}
-thead th{font-family:var(--ui);font-weight:600;font-size:.85rem;color:var(--lumut)}
-tbody th{font-family:var(--ui);font-weight:600;font-size:.85rem;color:var(--lumut);width:3.5rem}
-.g{display:block;font-family:"Incung";font-size:3rem;line-height:1.15}
-td small{display:block;font-family:var(--ui);font-size:.72rem;color:var(--lumut)}
+.tester-card{background:var(--card);border:2px solid var(--ink);border-radius:calc(var(--r) + 6px);
+  box-shadow:10px 10px 0 var(--gold);padding:clamp(.9rem,2.5vw,1.4rem);
+  transition:transform .3s cubic-bezier(.2,1.6,.4,1),box-shadow .3s}
+.tester-card:focus-within{transform:translateY(-3px) rotate(-.4deg);box-shadow:12px 12px 0 var(--coral)}
+.tlabel{display:flex;align-items:center;gap:.4rem;font:600 .68rem var(--ui);letter-spacing:.12em;
+  text-transform:uppercase;color:var(--muted);margin:0 0 .2rem}
+#tester{display:block;width:100%;margin:0;padding:.15em 0;border:0;background:transparent;
+  color:var(--ink);font-family:"Incung",var(--ui);font-size:clamp(2.6rem,8.6vw,5.6rem);
+  line-height:1.08;resize:none;overflow:hidden;caret-color:var(--coral)}
+#tester::placeholder{color:var(--line)}
+.tools{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem;margin-top:.7rem;
+  padding-top:.8rem;border-top:1.5px dashed var(--line)}
+.wseg{display:inline-flex;gap:2px;padding:3px;border:2px solid var(--ink);border-radius:999px;background:var(--paper)}
+.wseg button{border:0;background:transparent;color:var(--ink);border-radius:999px;
+  padding:.38rem .8rem;font:700 .78rem var(--ui);letter-spacing:.02em;cursor:pointer;transition:background .2s,color .2s}
+.wseg button[aria-pressed="true"]{background:var(--nila);color:#fff}
+.wseg button:hover:not([aria-pressed="true"]){background:var(--gold)}
+.pill{display:inline-flex;align-items:center;gap:.3rem;border:2px solid var(--ink);border-radius:999px;
+  background:var(--card);padding:.36rem .75rem;font:700 .85rem var(--ui);cursor:pointer;color:var(--ink);
+  transition:transform .2s,background .2s}
+.pill:hover{transform:translateY(-2px);background:var(--gold)}
+.pill[aria-pressed="true"]{background:var(--nila);color:#fff}
+.pill em{font-family:var(--display);font-style:italic;font-size:1rem;line-height:1}
+.spacer{flex:1}
+.ibtn.small{width:2.4rem;height:2.4rem}
+.chips{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:1rem}
+.chip{border:1.5px solid var(--line);border-radius:999px;padding:.24rem .6rem;
+  font:500 .74rem var(--ui);color:var(--muted)}
+.chip code{font-family:var(--ui);font-weight:700;color:var(--ink);background:rgba(243,179,43,.28);
+  padding:0 .25rem;border-radius:.3rem}
 
-/* big lines */
-.line{font-family:"Incung";font-size:clamp(2rem,7vw,4.25rem);line-height:1.35;margin:0 0 .5rem;overflow-wrap:anywhere}
-.styles{list-style:none;margin:0;padding:0}
-.styles li{display:grid;grid-template-columns:9rem 1fr;gap:1rem;align-items:center;padding:.4rem 0;border-top:1px solid var(--garis)}
-.styles li:first-child{border-top:0}
-.styles .lbl{font-family:var(--ui);font-size:.88rem;color:var(--lumut)}
-.styles .smp{font-family:"Incung";font-size:clamp(2rem,6vw,3.5rem);line-height:1.3}
-@media (max-width:34rem){.styles li{grid-template-columns:1fr;gap:0}}
+/* ---------- syllable of the moment ---------- */
+.sotm{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:.35rem;min-height:17rem;padding:1.5rem;border:2px solid var(--ink);
+  border-radius:calc(var(--r) + 8px);background:var(--gold);color:#211E15;
+  box-shadow:10px 10px 0 var(--nila);cursor:pointer;overflow:hidden;
+  transform:rotate(1.2deg);transition:transform .3s cubic-bezier(.2,1.6,.4,1)}
+.sotm:hover{transform:rotate(-1deg) translateY(-4px)}
+.sotm .spark{position:absolute;color:#211E15;opacity:.55}
+.sotm .spark svg{width:100%;height:100%;fill:currentColor;stroke:none}
+.spark.s1{width:1.4rem;height:1.4rem;top:12%;left:10%;animation:twinkle 2.6s ease-in-out infinite}
+.spark.s2{width:.9rem;height:.9rem;top:20%;right:14%;animation:twinkle 2.2s .4s ease-in-out infinite}
+.spark.s3{width:1.1rem;height:1.1rem;bottom:16%;left:18%;animation:twinkle 2.9s .8s ease-in-out infinite}
+.spark.s4{width:.7rem;height:.7rem;bottom:24%;right:10%;animation:twinkle 2.4s 1.1s ease-in-out infinite}
+@keyframes twinkle{0%,100%{transform:scale(.7) rotate(0);opacity:.35}50%{transform:scale(1.15) rotate(20deg);opacity:.8}}
+.sotm .big{font-family:"Incung";font-size:clamp(4.6rem,11vw,7.4rem);line-height:1;color:#211E15}
+.sotm.pop .big{animation:pop .38s cubic-bezier(.2,1.8,.4,1)}
+@keyframes pop{0%{transform:scale(.5) rotate(-8deg);opacity:.2}60%{transform:scale(1.08) rotate(2deg);opacity:1}100%{transform:scale(1) rotate(0)}}
+.sotm .rd{font:700 .72rem var(--ui);letter-spacing:.18em;text-transform:uppercase;
+  color:rgba(33,30,21,.62);margin-top:.2rem}
+.sotm .kicker{position:absolute;top:.8rem;left:50%;transform:translateX(-50%) rotate(-2deg);
+  font:700 .6rem var(--ui);letter-spacing:.16em;text-transform:uppercase;
+  border:1.5px solid rgba(33,30,21,.5);border-radius:999px;padding:.18rem .55rem;color:rgba(33,30,21,.72)}
 
-pre{margin:0;padding:1rem 1.1rem;background:var(--kertas);border:1px solid var(--garis);border-radius:.5rem;overflow-x:auto;font:.86rem/1.55 var(--mono)}
-.codehead{display:flex;justify-content:space-between;align-items:center;margin:1rem 0 .4rem;font-family:var(--ui);font-size:.9rem}
-.status{color:var(--lumut);min-height:1.2em;font-family:var(--ui);font-size:.85rem}
-details{max-width:40rem;border-top:1px solid var(--garis);padding:.7rem 0}
-details summary{cursor:pointer;font-weight:700}
-details p{margin:.6rem 0 0}
-footer{border-top:1px solid var(--garis);padding:2rem 0 3rem;color:var(--lumut);font-size:.95rem}
-footer p{max-width:46rem}
-noscript p{color:var(--lumut)}
+/* ---------- sections ---------- */
+section.block{padding:clamp(2.2rem,5vw,3.6rem) 0}
+.head{display:flex;align-items:center;gap:.6rem;margin:0 0 .35rem}
+h2{font-family:var(--display);font-size:clamp(1.5rem,3.6vw,2.1rem);margin:0;letter-spacing:-.01em}
+.sub{color:var(--muted);font-size:.92rem;margin:0 0 1.1rem}
+.ico-badge{width:2rem;height:2rem;display:grid;place-items:center;border:2px solid var(--ink);
+  border-radius:9px;background:var(--coral);color:#fff;box-shadow:2px 2px 0 var(--ink)}
+.ico-badge svg{width:1rem;height:1rem;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+
+/* ---------- marquee ---------- */
+.strip{border-block:2px solid var(--ink);background:var(--card);overflow:hidden;padding:.45rem 0}
+.strip .track{display:flex;width:max-content;animation:scroll 30s linear infinite}
+.strip:hover .track{animation-play-state:paused}
+.strip span{display:block;font-family:"Incung";font-size:clamp(1.7rem,4.5vw,2.7rem);
+  line-height:1.2;white-space:nowrap;padding-right:3rem}
+@keyframes scroll{to{transform:translateX(-50%)}}
+
+/* ---------- styles ---------- */
+.stiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(10rem,1fr));gap:.9rem}
+.stile{border:2px solid var(--ink);border-radius:var(--r);background:var(--card);
+  padding:.9rem 1rem 1rem;box-shadow:5px 5px 0 var(--line);
+  transition:transform .28s cubic-bezier(.2,1.6,.4,1),box-shadow .28s}
+.stile:hover{transform:translateY(-5px) rotate(-1.4deg);box-shadow:7px 7px 0 var(--coral)}
+.stile .smp{display:block;font-family:"Incung";font-size:clamp(1.9rem,4.2vw,2.7rem);
+  line-height:1.15;white-space:nowrap}
+.stile .lbl{display:flex;align-items:center;gap:.45rem;margin-top:.55rem;
+  font:700 .66rem var(--ui);letter-spacing:.13em;text-transform:uppercase;color:var(--muted)}
+.wd{width:.85rem;height:.85rem;color:var(--coral)}
+.wd circle{fill:none;stroke:currentColor;stroke-linecap:round}
+.it .wd{transform:skewX(-14deg)}
+
+/* ---------- action cards ---------- */
+.acts{display:grid;grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));gap:.9rem}
+.act{display:flex;flex-direction:column;align-items:flex-start;gap:.5rem;padding:1rem;
+  border:2px solid var(--ink);border-radius:var(--r);background:var(--card);color:var(--ink);
+  text-decoration:none;box-shadow:5px 5px 0 var(--line);cursor:pointer;font:inherit;text-align:left;
+  transition:transform .28s cubic-bezier(.2,1.6,.4,1),box-shadow .28s}
+.act:hover{transform:translateY(-4px) rotate(-.8deg);box-shadow:8px 8px 0 var(--gold)}
+.act:active{transform:translateY(0) scale(.98)}
+.badge{width:2.9rem;height:2.9rem;display:grid;place-items:center;border:2px solid var(--ink);
+  border-radius:12px;box-shadow:2px 2px 0 var(--ink);transition:transform .3s cubic-bezier(.2,1.8,.4,1)}
+.act:hover .badge{transform:rotate(-8deg) scale(1.06)}
+.badge svg{width:1.3rem;height:1.3rem;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.t-gold .badge{background:var(--gold);color:#211E15}
+.t-nila .badge{background:var(--nila);color:#fff}
+.t-coral .badge{background:var(--coral);color:#fff}
+.t-moss .badge{background:var(--moss);color:#fff}
+.al{font:700 .95rem var(--ui)}
+.as{font:500 .72rem var(--ui);color:var(--muted);letter-spacing:.02em}
+
+/* ---------- syllabary ---------- */
+.syl{display:grid;grid-template-columns:repeat(auto-fill,minmax(4.6rem,1fr));gap:.5rem}
+.cell{display:flex;flex-direction:column;align-items:center;gap:.1rem;padding:.42rem .2rem .32rem;
+  border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);
+  cursor:pointer;transition:transform .18s cubic-bezier(.2,1.8,.4,1),border-color .18s,background .18s}
+.cell:hover{transform:translateY(-3px) rotate(-2deg) scale(1.05);border-color:var(--ink);
+  background:rgba(243,179,43,.25)}
+.cell:active{transform:scale(.94)}
+.cell.bump .g{animation:pop .32s cubic-bezier(.2,1.8,.4,1)}
+.cell .g{font-family:"Incung";font-size:2rem;line-height:1.12}
+.cell .rd{font:600 .6rem var(--ui);letter-spacing:.04em;color:var(--muted)}
+.extra{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:1rem}
+.extra .chip code{background:rgba(47,69,224,.14)}
+[data-theme="dark"] .extra .chip code{background:rgba(145,164,255,.18);color:var(--ink)}
+
+/* ---------- footer ---------- */
+footer{border-top:2px solid var(--ink);margin-top:clamp(1.5rem,4vw,3rem);padding:1.2rem 0 2rem}
+.foot{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;
+  font-size:.82rem;color:var(--muted)}
+.foot a{color:var(--ink);text-decoration-color:var(--line);text-underline-offset:.2em}
+.foot nav{display:flex;gap:.5rem}
+.foot .ibtn{width:2.3rem;height:2.3rem}
+
+/* ---------- toast ---------- */
+#toast{position:fixed;left:50%;bottom:1.3rem;z-index:60;transform:translate(-50%,140%) rotate(-1deg);
+  background:var(--ink);color:var(--paper);border-radius:999px;padding:.55rem 1rem;
+  font:700 .82rem var(--ui);box-shadow:4px 4px 0 var(--gold);pointer-events:none;
+  transition:transform .4s cubic-bezier(.2,1.5,.4,1)}
+#toast.show{transform:translate(-50%,0) rotate(-1deg)}
+.burst{position:fixed;z-index:70;width:1rem;height:1rem;pointer-events:none;color:var(--coral)}
+.burst svg{width:100%;height:100%;fill:currentColor;animation:fly .75s ease-out forwards}
+@keyframes fly{
+  from{transform:translate(0,0) scale(.35) rotate(0);opacity:1}
+  to{transform:translate(var(--tx),var(--ty)) scale(1.1) rotate(200deg);opacity:0}
+}
+
+/* ---------- reveal ---------- */
+.reveal{transition:opacity .6s ease,transform .6s cubic-bezier(.2,.8,.2,1)}
+.reveal-armed .reveal:not(.in){opacity:0;transform:translateY(20px)}
+noscript p{color:var(--muted);font-size:.9rem}
+
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;
+    transition-duration:.001ms!important}
+  .floaties{display:none}
+  .reveal{opacity:1;transform:none}
+  .underline path{stroke-dashoffset:0}
+}
 </style>
 </head>
 <body>
-<a class="skip" href="#guide">Skip to the typing guide</a>
+<a class="skip" href="#type">Skip to the type tester</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></symbol>
+  <symbol id="i-github" viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77 5.44 5.44 0 0 0 3.5 8.55c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></symbol>
+  <symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M16 3h5v5"/><path d="M4 20 21 3"/><path d="M21 16v5h-5"/><path d="M15 15l6 6"/><path d="M4 4l5 5"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 2l2.3 6.7L21 11l-6.7 2.3L12 20l-2.3-6.7L3 11l6.7-2.3z"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></symbol>
+</svg>
+
+<div class="floaties" aria-hidden="true">
+  <span class="f" style="top:6%;left:68%;--r:-10deg;--d:16s;--dx:26px;--dy:-34px">ka</span>
+  <span class="f" style="top:52%;left:4%;--r:6deg;--d:19s;--dx:-20px;--dy:-26px">ri</span>
+  <span class="f" style="top:74%;left:76%;--r:-4deg;--d:14s;--dx:18px;--dy:-40px">mu</span>
+  <span class="f" style="top:26%;left:14%;--r:9deg;--d:21s;--dx:30px;--dy:-22px">nga</span>
+  <span class="f" style="top:88%;left:38%;--r:-7deg;--d:17s;--dx:-24px;--dy:-30px">nya</span>
+</div>
+
 <header>
-  <div class="wrap">
-    <div class="name">Incung<span>an open font for the Kerinci script</span></div>
-    <nav aria-label="Primary">
-      <a href="#guide">Typing guide</a>
-      <a href="#use">Use it</a>
-      <a href="https://github.com/ffrizzyy/incung">GitHub</a>
-    </nav>
+  <div class="headin">
+    <a class="brand" href="#top" aria-label="Incung home">
+      <span class="logo" aria-hidden="true">ka</span>
+      <b>Incung</b>
+      <span class="vtag">v1.1.1</span>
+    </a>
+    <div class="hactions">
+      <a class="ibtn" href="https://github.com/ffrizzyy/incung/releases/latest" aria-label="Download fonts" title="Download fonts">
+        <svg class="i"><use href="#i-download"/></svg>
+      </a>
+      <a class="ibtn" href="https://github.com/ffrizzyy/incung" aria-label="GitHub repository" title="GitHub">
+        <svg class="i"><use href="#i-github"/></svg>
+      </a>
+      <button class="ibtn" id="themebtn" type="button" aria-label="Switch to dark theme" aria-pressed="false">
+        <svg class="i"><use href="#i-moon"/></svg>
+      </button>
+    </div>
   </div>
 </header>
 
-<main>
-<div class="wrap">
-  <div class="hero">
-    <label for="tester" class="hint" style="margin:0 0 .25rem;display:block">Type here in Latin letters. Incung syllables appear as you type.</label>
-    <textarea id="tester" rows="1" lang="id" spellcheck="false" autocapitalize="off" autocomplete="off" aria-describedby="hint">incung</textarea>
-    <p class="hint" id="hint">Try <code>halo dunia</code>, <code>kerinci</code>, <code>mbak nggawe</code>, or your own name.</p>
-    <div class="controls">
-      <div class="seg" role="radiogroup" aria-label="Weight">
-        <label><input type="radio" name="w" value="300"><span>Light</span></label>
-        <label><input type="radio" name="w" value="400" checked><span>Regular</span></label>
-        <label><input type="radio" name="w" value="700"><span>Bold</span></label>
+<main id="top">
+  <section class="hero wrap">
+    <div class="hero-grid">
+      <div>
+        <h1 class="title" aria-label="Incung">
+          <span aria-hidden="true">I</span><span aria-hidden="true">n</span><span aria-hidden="true">c</span><span aria-hidden="true">u</span><span aria-hidden="true">n</span><span aria-hidden="true">g</span>
+        </h1>
+        <svg class="underline" viewBox="0 0 320 24" aria-hidden="true"><path d="M6 16 C 60 4, 110 22, 160 12 S 260 4, 314 14"/></svg>
+        <p class="lede">Latin in. <b class="sw">Aksara out.</b></p>
+
+        <div class="tester-card" id="type">
+          <p class="tlabel"><svg class="i" style="width:.9rem;height:.9rem"><use href="#i-spark"/></svg> type something</p>
+          <textarea id="tester" rows="1" lang="id" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Type Latin text to see Incung syllables" placeholder="type anything">halo, apa kabar?</textarea>
+          <div class="tools">
+            <div class="wseg" role="group" aria-label="Weight">
+              <button type="button" data-w="300" aria-pressed="false">Light</button>
+              <button type="button" data-w="400" aria-pressed="true">Regular</button>
+              <button type="button" data-w="700" aria-pressed="false">Bold</button>
+            </div>
+            <button class="pill" id="ital" type="button" aria-pressed="false"><em>i</em> Italic</button>
+            <span class="spacer"></span>
+            <button class="ibtn small" id="shuffle" type="button" aria-label="Try a random phrase" title="Surprise me">
+              <svg class="i"><use href="#i-shuffle"/></svg>
+            </button>
+            <button class="ibtn small" id="clear" type="button" aria-label="Clear the tester" title="Clear">
+              <svg class="i"><use href="#i-trash"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="chips" aria-hidden="true">
+          <span class="chip"><code>ka</code> syllable</span>
+          <span class="chip"><code>nga</code> nasal</span>
+          <span class="chip"><code>kabar</code> final r</span>
+          <span class="chip"><code>2026</code> digits</span>
+        </div>
       </div>
-      <label class="ctl"><input type="checkbox" id="ital"> Italic</label>
-      <label class="ctl">Size <input type="range" id="size" min="40" max="260" value="176" aria-label="Size in pixels"></label>
-      <button class="plain" id="reset" type="button">Reset</button>
-    </div>
-    <div class="cta">
-      <a class="btn main" href="https://github.com/ffrizzyy/incung/releases/latest">Download the fonts</a>
-      <a class="btn alt" href="https://github.com/ffrizzyy/incung">View on GitHub</a>
-    </div>
-  </div>
-</div>
 
-<section id="guide">
-<div class="wrap cols">
-  <div>
-    <h2>How to type Incung</h2>
-    <p>Incung is written as syllables. You type ordinary Latin letters, and the font swaps each syllable for its Incung form. Nothing to install except the font itself.</p>
-    <dl class="rules">
-      <dt>Syllables</dt><dd>Type a consonant and a vowel together: <code>ka</code>, <code>ri</code>, <code>mu</code>. Vowels alone are <code>a i u e o</code>.</dd>
-      <dt>Nasal combinations</dt><dd><code>nga</code> <code>nya</code> <code>ngka</code> <code>ngga</code> <code>nca</code> <code>nja</code> <code>nda</code> <code>mba</code> <code>mpa</code> each become one syllable.</dd>
-      <dt>Final consonants</dt><dd>A consonant with no vowel after it shows the bare consonant form, like the last letter of <code>kabar</code>.</dd>
-      <dt>Extra letters</dt><dd><code>kh</code> becomes k, <code>sy</code> becomes s, <code>f</code> and <code>v</code> become p, <code>q</code> becomes k, <code>z</code> becomes s, and <code>x</code> becomes ks. Capitals work like lowercase.</dd>
-      <dt>Numbers and punctuation</dt><dd>Type them as usual. They are drawn in the same monoline style.</dd>
-    </dl>
-  </div>
-  <div>
-    <div class="tablewrap">
-      <table id="syl"><caption>Every syllable in the font, grouped by consonant (not in traditional order).</caption></table>
+      <div class="sotm pop" id="sotm" role="button" tabindex="0" aria-label="Syllable of the moment. Click for another.">
+        <span class="kicker" aria-hidden="true">of the moment</span>
+        <span class="spark s1" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2l2.3 6.7L21 11l-6.7 2.3L12 20l-2.3-6.7L3 11l6.7-2.3z"/></svg></span>
+        <span class="spark s2" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2l2.3 6.7L21 11l-6.7 2.3L12 20l-2.3-6.7L3 11l6.7-2.3z"/></svg></span>
+        <span class="spark s3" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2l2.3 6.7L21 11l-6.7 2.3L12 20l-2.3-6.7L3 11l6.7-2.3z"/></svg></span>
+        <span class="spark s4" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2l2.3 6.7L21 11l-6.7 2.3L12 20l-2.3-6.7L3 11l6.7-2.3z"/></svg></span>
+        <span class="big" aria-hidden="true">ka</span>
+        <span class="rd">ka</span>
+      </div>
     </div>
+  </section>
+
+  <div class="strip" aria-hidden="true">
+    <div class="track">
+      <span>0123456789 . , : ; ! ? - ( ) [ ] / ' " – — …</span>
+      <span>0123456789 . , : ; ! ? - ( ) [ ] / ' " – — …</span>
+    </div>
+  </div>
+
+  <section class="block wrap reveal" id="styles">
+    <div class="head"><span class="ico-badge" aria-hidden="true"><svg><use href="#i-spark"/></svg></span><h2>Six styles</h2></div>
+    <p class="sub">Same syllables, six flavours. Hover to play.</p>
+    <div class="stiles">
+      <article class="stile"><span class="smp" style="font-weight:300">kerinci jambi</span><span class="lbl"><svg class="wd" viewBox="0 0 20 20"><circle cx="10" cy="10" r="6" stroke-width="1.1"/></svg>Light</span></article>
+      <article class="stile it"><span class="smp" style="font-weight:300;font-style:italic">kerinci jambi</span><span class="lbl"><svg class="wd" viewBox="0 0 20 20"><circle cx="10" cy="10" r="6" stroke-width="1.1"/></svg>Light Italic</span></article>
+      <article class="stile"><span class="smp">kerinci jambi</span><span class="lbl"><svg class="wd" viewBox="0 0 20 20"><circle cx="10" cy="10" r="6" stroke-width="2"/></svg>Regular</span></article>
+      <article class="stile it"><span class="smp" style="font-style:italic">kerinci jambi</span><span class="lbl"><svg class="wd" viewBox="0 0 20 20"><circle cx="10" cy="10" r="6" stroke-width="2"/></svg>Italic</span></article>
+      <article class="stile"><span class="smp" style="font-weight:700">kerinci jambi</span><span class="lbl"><svg class="wd" viewBox="0 0 20 20"><circle cx="10" cy="10" r="6" stroke-width="3.4"/></svg>Bold</span></article>
+      <article class="stile it"><span class="smp" style="font-weight:700;font-style:italic">kerinci jambi</span><span class="lbl"><svg class="wd" viewBox="0 0 20 20"><circle cx="10" cy="10" r="6" stroke-width="3.4"/></svg>Bold Italic</span></article>
+    </div>
+  </section>
+
+  <section class="block wrap reveal" id="use">
+    <div class="head"><span class="ico-badge" aria-hidden="true" style="background:var(--nila)"><svg><use href="#i-download"/></svg></span><h2>Grab it</h2></div>
+    <p class="sub">Free to use, share and remix.</p>
+    <div class="acts">
+      <a class="act t-gold" href="https://github.com/ffrizzyy/incung/releases/latest">
+        <span class="badge"><svg><use href="#i-download"/></svg></span>
+        <span class="al">Download</span><span class="as">otf · ttf · woff2</span>
+      </a>
+      <a class="act t-nila" href="https://github.com/ffrizzyy/incung">
+        <span class="badge"><svg><use href="#i-github"/></svg></span>
+        <span class="al">Source</span><span class="as">GitHub</span>
+      </a>
+      <button class="act t-coral" id="copy" type="button">
+        <span class="badge"><svg><use href="#i-copy"/></svg></span>
+        <span class="al" id="copylabel">Copy CSS</span><span class="as">@font-face</span>
+      </button>
+      <a class="act t-moss" href="https://github.com/ffrizzyy/incung/blob/main/ENCODING.md">
+        <span class="badge"><svg><use href="#i-book"/></svg></span>
+        <span class="al">Encoding</span><span class="as">U+E000–E092</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="block wrap reveal" id="chart">
+    <div class="head"><span class="ico-badge" aria-hidden="true" style="background:var(--gold);color:#211E15"><svg><use href="#i-arrow"/></svg></span><h2>Syllables</h2></div>
+    <p class="sub">Tap one to drop it into the tester.</p>
+    <div class="syl" id="syl"></div>
     <noscript><p>The syllable chart needs JavaScript.</p></noscript>
-  </div>
-</div>
-</section>
-
-<section>
-<div class="wrap">
-  <h2>Numbers and punctuation</h2>
-  <p>New in 1.1. Digits are tabular, and the quotation marks, brackets, dashes and ellipsis follow the same angular construction as the letters.</p>
-  <p class="line" aria-hidden="true">0123456789</p>
-  <p class="line" aria-hidden="true">. , : ; ! ? - ( ) [ ] / &#8216; &#8217; &#8220; &#8221; &#8211; &#8212; &#8230;</p>
-  <p class="status" style="margin-top:.5rem">Characters shown above: 0 to 9 . , : ; ! ? - ( ) [ ] / &#8216; &#8217; &#8220; &#8221; &#8211; &#8212; &#8230;</p>
-</div>
-</section>
-
-<section>
-<div class="wrap">
-  <h2>Six styles</h2>
-  <p>Light, Regular and Bold, each with an upright and an italic. All six share the same syllables and spacing.</p>
-  <ul class="styles">
-    <li><span class="lbl">Light</span><span class="smp" style="font-weight:300" aria-hidden="true">kerinci jambi</span></li>
-    <li><span class="lbl">Light Italic</span><span class="smp" style="font-weight:300;font-style:italic" aria-hidden="true">kerinci jambi</span></li>
-    <li><span class="lbl">Regular</span><span class="smp" aria-hidden="true">kerinci jambi</span></li>
-    <li><span class="lbl">Italic</span><span class="smp" style="font-style:italic" aria-hidden="true">kerinci jambi</span></li>
-    <li><span class="lbl">Bold</span><span class="smp" style="font-weight:700" aria-hidden="true">kerinci jambi</span></li>
-    <li><span class="lbl">Bold Italic</span><span class="smp" style="font-weight:700;font-style:italic" aria-hidden="true">kerinci jambi</span></li>
-  </ul>
-  <p class="status">Each sample is the Latin text <em>kerinci jambi</em> set in Incung.</p>
-</div>
-</section>
-
-<section id="use">
-<div class="wrap">
-  <h2>Use it</h2>
-  <div class="cols">
-    <div>
-      <h3>On your computer</h3>
-      <p>Download the latest release, open the <code>otf</code> folder (or <code>ttf</code> if your software prefers it) and install the fonts. On Windows, right-click and choose Install. On macOS, double-click and choose Install Font.</p>
-      <p>Your software needs to apply OpenType ligatures for the syllables to form. Browsers and most design tools do. In Microsoft Word, open Font, then Advanced, and set Ligatures to Standard Only.</p>
-      <h3>On a website</h3>
-      <p>Copy the WOFF2 files from the <code>webfonts</code> folder, or load them from the CDN below. Avoid <code>letter-spacing</code> on Incung text, because browsers turn ligatures off when it is set.</p>
+    <div class="extra" aria-label="Special spellings">
+      <span class="chip"><code>kh</code> → k</span>
+      <span class="chip"><code>sy</code> → s</span>
+      <span class="chip"><code>f</code> <code>v</code> → p</span>
+      <span class="chip"><code>q</code> → k</span>
+      <span class="chip"><code>z</code> → s</span>
+      <span class="chip"><code>x</code> → ks</span>
     </div>
-    <div>
-      <div class="codehead"><span>CSS</span><button class="plain" id="copy" type="button">Copy CSS</button></div>
-      <pre><code id="css">@font-face {
-  font-family: "Incung";
-  src: url("https://cdn.jsdelivr.net/gh/ffrizzyy/incung@v1.1.1/fonts/webfonts/Incung-Regular.woff2") format("woff2");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-
-.aksara {
-  font-family: "Incung", sans-serif;
-}</code></pre>
-      <p class="status" id="copied" role="status" aria-live="polite"></p>
-      <p>Light is weight 300 and Bold is 700. Add matching <code>@font-face</code> blocks for the italics with <code>font-style: italic</code>.</p>
-    </div>
-  </div>
-
-  <details>
-    <summary>Why does copied text look like Latin letters?</summary>
-    <p>Incung is not yet part of the Unicode Standard, so there are no official Incung characters to type. This font reads your Latin letters and substitutes Incung glyphs for them. The text underneath is still Latin, which keeps it searchable and easy to type, but it only looks like Incung where this font is used.</p>
-    <p>Every glyph is also available at a Private Use code point, U+E000 to U+E092. These display as Incung in any app that lets you choose this font, without relying on ligatures. The full table is in <a href="https://github.com/ffrizzyy/incung/blob/main/ENCODING.md">ENCODING.md</a>.</p>
-  </details>
-  <details>
-    <summary>Can I use it commercially?</summary>
-    <p>Yes. Incung is licensed under the SIL Open Font License 1.1. You can use it in print, products, apps and websites, modify it, and share it, as long as the fonts are not sold on their own and the license travels with them.</p>
-  </details>
-</div>
-</section>
+  </section>
 </main>
 
 <footer>
-<div class="wrap">
-  <p>Incung 1.1.1, by Muhammad Farrel Al-Wafi Frizzy. Free under the <a href="https://github.com/ffrizzyy/incung/blob/main/OFL.txt">SIL Open Font License 1.1</a>. Source and issue tracker on <a href="https://github.com/ffrizzyy/incung">GitHub</a>. Corrections to the letterforms from readers and writers of Incung are very welcome.</p>
-</div>
+  <div class="wrap foot">
+    <span>© 2026 · <a href="https://github.com/ffrizzyy/incung/blob/main/OFL.txt">OFL 1.1</a> · v1.1.1 · by Muhammad Farrel Al-Wafi Frizzy</span>
+    <nav aria-label="Footer">
+      <a class="ibtn" href="https://github.com/ffrizzyy/incung" aria-label="GitHub repository" title="GitHub"><svg class="i"><use href="#i-github"/></svg></a>
+      <a class="ibtn" href="https://github.com/ffrizzyy/incung/releases/latest" aria-label="Download fonts" title="Download"><svg class="i"><use href="#i-download"/></svg></a>
+    </nav>
+  </div>
 </footer>
+
+<div id="toast" role="status" aria-live="polite"></div>
 
 <script>
 (function(){
-  var t=document.getElementById('tester'), root=document.documentElement;
-  var DEFAULT_TEXT='incung', DEFAULT_SIZE=176;
+  var root=document.documentElement;
+  var rm=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var t=document.getElementById('tester');
+
+  /* theme */
+  var saved=null;
+  try{saved=localStorage.getItem('incung-theme')}catch(e){}
+  if(saved){root.dataset.theme=saved}
+  else if(window.matchMedia('(prefers-color-scheme: dark)').matches){root.dataset.theme='dark'}
+  var themeBtn=document.getElementById('themebtn');
+  function paintTheme(){
+    var dark=root.dataset.theme==='dark';
+    themeBtn.setAttribute('aria-pressed',String(dark));
+    themeBtn.setAttribute('aria-label',dark?'Switch to light theme':'Switch to dark theme');
+    themeBtn.querySelector('use').setAttribute('href',dark?'#i-sun':'#i-moon');
+  }
+  paintTheme();
+  themeBtn.addEventListener('click',function(){
+    root.dataset.theme=root.dataset.theme==='dark'?'light':'dark';
+    try{localStorage.setItem('incung-theme',root.dataset.theme)}catch(e){}
+    paintTheme();
+  });
+
+  /* tester */
+  var DEFAULT_TEXT='halo, apa kabar?';
+  t.value=DEFAULT_TEXT;
   function fit(){t.style.height='auto';t.style.height=t.scrollHeight+'px'}
   t.addEventListener('input',fit);
   window.addEventListener('resize',fit);
-  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
+  if(document.fonts&&document.fonts.ready){document.fonts.ready.then(fit)}
   fit();
 
-  document.querySelectorAll('input[name=w]').forEach(function(r){
-    r.addEventListener('change',function(){t.style.fontWeight=r.value;fit()});
-  });
+  var wbuttons=document.querySelectorAll('[data-w]');
+  function setWeight(w){
+    t.style.fontWeight=w;
+    wbuttons.forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.w===String(w)))});
+    fit();
+  }
+  wbuttons.forEach(function(b){b.addEventListener('click',function(){setWeight(b.dataset.w)})});
+
   var ital=document.getElementById('ital');
-  ital.addEventListener('change',function(){t.style.fontStyle=ital.checked?'italic':'normal';fit()});
-  var size=document.getElementById('size');
-  size.addEventListener('input',function(){t.style.setProperty('--size',size.value+'px');fit()});
-  document.getElementById('reset').addEventListener('click',function(){
-    t.value=DEFAULT_TEXT;t.style.fontWeight='400';t.style.fontStyle='normal';
-    t.style.setProperty('--size',DEFAULT_SIZE+'px');size.value=DEFAULT_SIZE;ital.checked=false;
-    document.querySelector('input[name=w][value="400"]').checked=true;fit();
+  ital.addEventListener('click',function(){
+    var on=ital.getAttribute('aria-pressed')!=='true';
+    ital.setAttribute('aria-pressed',String(on));
+    t.style.fontStyle=on?'italic':'normal';
+    fit();
   });
 
-  // syllable chart
+  var phrases=['halo, apa kabar?','kerinci','mbak nggawe','tanjung pinang','selamat datang','2026'];
+  var typer=null;
+  function typeText(text){
+    if(rm){t.value=text;fit();return}
+    clearInterval(typer);
+    t.value='';
+    var i=0;
+    typer=setInterval(function(){
+      t.value=text.slice(0,++i);fit();
+      if(i>=text.length){clearInterval(typer)}
+    },55);
+  }
+  document.getElementById('shuffle').addEventListener('click',function(){
+    typeText(phrases[Math.floor(Math.random()*phrases.length)]);
+  });
+  document.getElementById('clear').addEventListener('click',function(){
+    clearInterval(typer);t.value='';fit();t.focus();
+  });
+  t.addEventListener('input',function(){clearInterval(typer)});
+
+  /* syllable of the moment */
+  var syllables=['ka','ki','ku','ke','ko','nga','ngi','ngu','nge','ngo','nya','ngka','ngga','nca','nja','nda','mba','mpa'];
+  var si=0;
+  var sotm=document.getElementById('sotm');
+  var big=sotm.querySelector('.big'), rd=sotm.querySelector('.rd');
+  function showSyllable(n){
+    si=(n+syllables.length)%syllables.length;
+    big.textContent=syllables[si];
+    rd.textContent=syllables[si];
+    sotm.classList.remove('pop');
+    void sotm.offsetWidth;
+    sotm.classList.add('pop');
+  }
+  var paused=false,timer=null;
+  function startCarousel(){
+    if(rm||timer)return;
+    timer=setInterval(function(){if(!paused)showSyllable(si+1)},1700);
+  }
+  startCarousel();
+  sotm.addEventListener('click',function(){showSyllable(si+1)});
+  sotm.addEventListener('keydown',function(e){
+    if(e.key==='Enter'||e.key===' '){e.preventDefault();showSyllable(si+1)}
+  });
+  sotm.addEventListener('pointerenter',function(){paused=true});
+  sotm.addEventListener('pointerleave',function(){paused=false});
+  sotm.addEventListener('focus',function(){paused=true});
+  sotm.addEventListener('blur',function(){paused=false});
+
+  /* syllabary */
   var V=['a','i','u','e','o'];
   var C=['k','g','ng','t','d','n','p','b','m','c','j','ny','s','y','r','l','w','h','ngk','ngg','nc','nj','nd','mb','mp'];
-  var tbl=document.getElementById('syl');
-  var thead=document.createElement('thead'), hr=document.createElement('tr');
-  hr.appendChild(document.createElement('td'));
-  V.forEach(function(v){var th=document.createElement('th');th.scope='col';th.textContent=v;hr.appendChild(th)});
-  thead.appendChild(hr);tbl.appendChild(thead);
-  var tb=document.createElement('tbody');
-  function row(label,syllables){
-    var tr=document.createElement('tr'),th=document.createElement('th');
-    th.scope='row';th.textContent=label;tr.appendChild(th);
-    syllables.forEach(function(s){
-      var td=document.createElement('td'),g=document.createElement('span'),sm=document.createElement('small');
-      g.className='g';g.setAttribute('aria-hidden','true');g.textContent=s;sm.textContent=s;
-      td.appendChild(g);td.appendChild(sm);tr.appendChild(td);
+  var sylEl=document.getElementById('syl');
+  var frag=document.createDocumentFragment();
+  function addCell(s){
+    var b=document.createElement('button');
+    b.type='button';b.className='cell';
+    b.setAttribute('aria-label','Insert '+s+' into the tester');
+    var g=document.createElement('span');g.className='g';g.textContent=s;
+    var r=document.createElement('span');r.className='rd';r.textContent=s;
+    g.setAttribute('aria-hidden','true');
+    b.appendChild(g);b.appendChild(r);
+    b.addEventListener('click',function(){
+      t.value+=s;fit();
+      b.classList.remove('bump');void b.offsetWidth;b.classList.add('bump');
     });
-    tb.appendChild(tr);
+    frag.appendChild(b);
   }
-  row('vowel',V);
-  C.forEach(function(c){row(c,V.map(function(v){return c+v}))});
-  tbl.appendChild(tb);
+  V.forEach(addCell);
+  C.forEach(function(c){V.forEach(function(v){addCell(c+v)})});
+  sylEl.appendChild(frag);
 
-  // copy css
-  var copy=document.getElementById('copy'),msg=document.getElementById('copied'),css=document.getElementById('css');
-  copy.addEventListener('click',function(){
-    function done(m){msg.textContent=m;setTimeout(function(){msg.textContent=''},2500)}
+  /* copy css */
+  var CSS='@font-face {\n  font-family: "Incung";\n  src: url("https://cdn.jsdelivr.net/gh/ffrizzyy/incung@v1.1.1/fonts/webfonts/Incung-Regular.woff2") format("woff2");\n  font-weight: 400;\n  font-style: normal;\n  font-display: swap;\n}\n\n.aksara {\n  font-family: "Incung", sans-serif;\n}';
+  var toast=document.getElementById('toast');
+  var toastTimer=null;
+  function showToast(msg){
+    toast.textContent=msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer=setTimeout(function(){toast.classList.remove('show')},2200);
+  }
+  function burst(el){
+    if(rm)return;
+    var r=el.getBoundingClientRect();
+    var cx=r.left+r.width/2, cy=r.top+r.height/2;
+    for(var i=0;i<7;i++){
+      var s=document.createElement('span');
+      s.className='burst';
+      s.style.left=cx+'px';s.style.top=cy+'px';
+      var a=(Math.PI*2*i)/7, d=40+Math.random()*30;
+      s.style.setProperty('--tx',(Math.cos(a)*d)+'px');
+      s.style.setProperty('--ty',(Math.sin(a)*d)+'px');
+      s.innerHTML='<svg viewBox="0 0 24 24"><path d="M12 2l2.3 6.7L21 11l-6.7 2.3L12 20l-2.3-6.7L3 11l6.7-2.3z"/></svg>';
+      document.body.appendChild(s);
+      (function(node){setTimeout(function(){node.remove()},800)})(s);
+    }
+  }
+  var copyBtn=document.getElementById('copy');
+  var copyLabel=document.getElementById('copylabel');
+  function markCopied(){
+    copyLabel.textContent='Copied';
+    showToast('CSS copied');
+    setTimeout(function(){copyLabel.textContent='Copy CSS'},2000);
+  }
+  function fallbackCopy(){
+    var ta=document.createElement('textarea');
+    ta.value=CSS;ta.setAttribute('readonly','');
+    ta.style.cssText='position:fixed;top:-999px;left:-999px';
+    document.body.appendChild(ta);ta.select();
+    var ok=false;
+    try{ok=document.execCommand('copy')}catch(e){}
+    ta.remove();
+    if(ok){markCopied();burst(copyBtn)}else{showToast('Copy failed — copy the snippet from the README')}
+  }
+  copyBtn.addEventListener('click',function(){
     if(navigator.clipboard&&navigator.clipboard.writeText){
-      navigator.clipboard.writeText(css.textContent).then(function(){done('CSS copied.')},function(){done('Select the code and copy it with Ctrl+C.')});
+      navigator.clipboard.writeText(CSS).then(function(){markCopied();burst(copyBtn)},fallbackCopy);
     }else{
-      var r=document.createRange();r.selectNodeContents(css);var s=getSelection();s.removeAllRanges();s.addRange(r);done('Selected. Press Ctrl+C to copy.');
+      fallbackCopy();
     }
   });
+
+  /* reveal on scroll */
+  if(!rm&&'IntersectionObserver' in window){
+    root.classList.add('reveal-armed');
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}});
+    },{threshold:.08});
+    document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
+  }else{
+    document.querySelectorAll('.reveal').forEach(function(el){el.classList.add('in')});
+  }
 })();
 </script>
 </body>
