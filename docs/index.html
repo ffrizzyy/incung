@@ -10,6 +10,9 @@
 <meta property="og:title" content="Incung: an open font for the Kerinci script">
 <meta property="og:description" content="Type Latin letters, get Incung syllables. Six styles, free under the SIL Open Font License.">
 <meta property="og:image" content="https://ffrizzyy.github.io/incung/social-preview.png">
+<link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>
 @font-face{font-family:"Incung";src:url("fonts/Incung-Light.woff2") format("woff2");font-weight:300;font-style:normal;font-display:swap}
 @font-face{font-family:"Incung";src:url("fonts/Incung-LightItalic.woff2") format("woff2");font-weight:300;font-style:italic;font-display:swap}
@@ -172,11 +175,11 @@ h2{font-family:var(--display);font-size:clamp(1.5rem,3.6vw,2.1rem);margin:0;lett
 /* ---------- styles ---------- */
 .stiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(10rem,1fr));gap:.9rem}
 .stile{border:2px solid var(--ink);border-radius:var(--r);background:var(--card);
-  padding:.9rem 1rem 1rem;box-shadow:5px 5px 0 var(--line);
+  padding:.9rem 1rem 1rem;box-shadow:5px 5px 0 var(--line);container-type:inline-size;
   transition:transform .28s cubic-bezier(.2,1.6,.4,1),box-shadow .28s}
 .stile:hover{transform:translateY(-5px) rotate(-1.4deg);box-shadow:7px 7px 0 var(--coral)}
-.stile .smp{display:block;font-family:"Incung";font-size:clamp(1.9rem,4.2vw,2.7rem);
-  line-height:1.15;white-space:nowrap}
+.stile .smp{display:block;font-family:"Incung";font-size:clamp(1.2rem,3.4vw,1.7rem);
+  font-size:clamp(1.2rem,14cqw,2.4rem);line-height:1.15;white-space:nowrap}
 .stile .lbl{display:flex;align-items:center;gap:.45rem;margin-top:.55rem;
   font:700 .66rem var(--ui);letter-spacing:.13em;text-transform:uppercase;color:var(--muted)}
 .wd{width:.85rem;height:.85rem;color:var(--coral)}
@@ -216,6 +219,21 @@ h2{font-family:var(--display);font-size:clamp(1.5rem,3.6vw,2.1rem);margin:0;lett
 .extra{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:1rem}
 .extra .chip code{background:rgba(47,69,224,.14)}
 [data-theme="dark"] .extra .chip code{background:rgba(145,164,255,.18);color:var(--ink)}
+
+/* ---------- translator ---------- */
+.translator{background:var(--card);border:2px solid var(--ink);border-radius:calc(var(--r) + 6px);
+  box-shadow:10px 10px 0 var(--nila);padding:clamp(.9rem,2.5vw,1.3rem)}
+#trin{display:block;width:100%;border:0;border-bottom:1.5px dashed var(--line);background:transparent;
+  color:var(--ink);font:500 clamp(1rem,2.2vw,1.2rem)/1.55 var(--ui);resize:none;overflow:hidden;
+  padding:.2rem 0 .6rem;caret-color:var(--coral)}
+#trin:focus{outline:none;border-bottom-color:var(--ink)}
+.thead,.trow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:1rem}
+.thead{margin-top:.7rem;padding-bottom:.35rem;border-bottom:1.5px solid var(--ink);
+  font:700 .62rem var(--ui);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.trow{padding:.5rem 0;border-bottom:1px dashed var(--line);align-items:baseline}
+.trow:last-child{border-bottom:0}
+.tla{font:500 clamp(.95rem,2.1vw,1.1rem)/1.5 var(--ui);overflow-wrap:anywhere}
+.tinc{font-family:"Incung";font-size:clamp(1.5rem,3.6vw,2rem);line-height:1.2;overflow-wrap:anywhere}
 
 /* ---------- footer ---------- */
 footer{border-top:2px solid var(--ink);margin-top:clamp(1.5rem,4vw,3rem);padding:1.2rem 0 2rem}
@@ -354,6 +372,19 @@ noscript p{color:var(--muted);font-size:.9rem}
       <span>0123456789 . , : ; ! ? - ( ) [ ] / ' " – — …</span>
     </div>
   </div>
+
+  <section class="block wrap reveal" id="translate">
+    <div class="head"><span class="ico-badge" aria-hidden="true" style="background:var(--nila)"><svg><use href="#i-arrow"/></svg></span><h2>Translate</h2></div>
+    <p class="sub">Normal letters on the left, Incung on the right.</p>
+    <div class="translator">
+      <textarea id="trin" rows="1" lang="id" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Latin text to show as Incung letters">halo, apa kabar?
+kerinci, jambi</textarea>
+      <div aria-hidden="true">
+        <div class="thead"><span>latin</span><span>incung</span></div>
+        <div id="trout"></div>
+      </div>
+    </div>
+  </section>
 
   <section class="block wrap reveal" id="styles">
     <div class="head"><span class="ico-badge" aria-hidden="true"><svg><use href="#i-spark"/></svg></span><h2>Six styles</h2></div>
@@ -539,6 +570,27 @@ noscript p{color:var(--muted);font-size:.9rem}
   V.forEach(addCell);
   C.forEach(function(c){V.forEach(function(v){addCell(c+v)})});
   sylEl.appendChild(frag);
+
+  /* translator: latin column beside incung column, one row per line */
+  var trin=document.getElementById('trin'), trout=document.getElementById('trout');
+  function fitTR(){trin.style.height='auto';trin.style.height=trin.scrollHeight+'px'}
+  function renderTR(){
+    var lines=trin.value.split('\n');
+    trout.textContent='';
+    var frag=document.createDocumentFragment();
+    lines.forEach(function(line){
+      var row=document.createElement('div');row.className='trow';
+      var la=document.createElement('span');la.className='tla';la.textContent=line||'\u00a0';
+      var inc=document.createElement('span');inc.className='tinc';inc.textContent=line||'\u00a0';
+      row.appendChild(la);row.appendChild(inc);
+      frag.appendChild(row);
+    });
+    trout.appendChild(frag);
+  }
+  trin.addEventListener('input',function(){renderTR();fitTR()});
+  window.addEventListener('resize',fitTR);
+  if(document.fonts&&document.fonts.ready){document.fonts.ready.then(fitTR)}
+  renderTR();fitTR();
 
   /* copy css */
   var CSS='@font-face {\n  font-family: "Incung";\n  src: url("https://cdn.jsdelivr.net/gh/ffrizzyy/incung@v1.1.1/fonts/webfonts/Incung-Regular.woff2") format("woff2");\n  font-weight: 400;\n  font-style: normal;\n  font-display: swap;\n}\n\n.aksara {\n  font-family: "Incung", sans-serif;\n}';
