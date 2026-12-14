@@ -102,7 +102,13 @@ header{position:sticky;top:0;z-index:30;border-bottom:2px solid var(--ink);
 /* ---------- hero ---------- */
 .hero{position:relative;z-index:1;padding-top:clamp(1.5rem,3.4vw,2.7rem);padding-bottom:clamp(1.8rem,4vw,3rem)}
 .hero-grid{display:grid;gap:1.25rem;grid-template-columns:minmax(0,1fr)}
-@media(min-width:62rem){.hero-grid{grid-template-columns:minmax(0,1.2fr) minmax(17rem,.8fr);gap:2rem;align-items:start}}
+.hero-tool{min-width:0}
+@media(min-width:62rem){
+  .hero-grid{grid-template-columns:minmax(0,1.2fr) minmax(17rem,.8fr);gap:2rem;align-items:start}
+  .hero-copy{grid-column:1;grid-row:1}
+  .hero-grid .sotm{grid-column:2;grid-row:1}
+  .hero-tool{grid-column:1/-1;grid-row:2}
+}
 .title{font-family:var(--display);font-weight:700;font-size:clamp(4.2rem,14vw,9rem);
   line-height:.88;letter-spacing:-.035em;margin:0 0 .3rem;display:flex}
 .title span{display:inline-block;transition:transform .3s cubic-bezier(.2,1.8,.4,1)}
@@ -249,11 +255,16 @@ h2{font-family:var(--display);font-weight:700;font-size:clamp(1.55rem,3.4vw,2.2r
 
 /* ---------- translator ---------- */
 .translator{background:var(--card);border:2px solid var(--ink);border-radius:calc(var(--r) + 6px);
-  box-shadow:10px 10px 0 var(--nila);padding:1rem 1.05rem}
-#trin{display:block;width:100%;border:0;border-bottom:1.5px dashed var(--line);background:transparent;
+  box-shadow:10px 10px 0 var(--nila);padding:1rem 1.05rem;
+  transition:transform .3s cubic-bezier(.2,1.6,.4,1),box-shadow .3s}
+.translator:focus-within{transform:translateY(-3px) rotate(-.4deg);box-shadow:12px 12px 0 var(--coral)}
+.trlab{display:flex;align-items:center;gap:.4rem;font:700 .74rem var(--ui);letter-spacing:.1em;
+  text-transform:uppercase;color:var(--ink);margin:0 0 .45rem;cursor:pointer}
+.trlab .i{width:.95rem;height:.95rem}
+#trin{display:block;width:100%;border:2px solid var(--line);border-radius:12px;background:var(--paper);
   color:var(--ink);font:500 clamp(1rem,2.2vw,1.2rem)/1.55 var(--ui);resize:none;overflow:hidden;
-  padding:.2rem 0 .6rem;caret-color:var(--coral)}
-#trin:focus{outline:none;border-bottom-color:var(--ink)}
+  padding:.65rem .8rem;caret-color:var(--coral);transition:border-color .2s,box-shadow .2s}
+#trin:focus{outline:none;border-color:var(--ink);box-shadow:3px 3px 0 var(--gold)}
 .thead,.trow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:1rem}
 .thead{margin-top:.7rem;padding-bottom:.35rem;border-bottom:1.5px solid var(--ink);
   font:700 .62rem var(--ui);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
@@ -353,6 +364,7 @@ noscript p{color:var(--muted);font-size:.9rem}
   <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 2l2.3 6.7L21 11l-6.7 2.3L12 20l-2.3-6.7L3 11l6.7-2.3z"/></symbol>
   <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></symbol>
   <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6"/><path d="M10 14L20 4"/><path d="M18 13v5a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h5"/></symbol>
+  <symbol id="i-type" viewBox="0 0 24 24"><path d="M4 7V4h16v3"/><path d="M9 20h6"/><path d="M12 4v16"/></symbol>
 </svg>
 
 <div class="floaties" aria-hidden="true">
@@ -371,7 +383,8 @@ noscript p{color:var(--muted);font-size:.9rem}
       <span class="vtag">v1.1.2</span>
     </a>
     <nav class="nav" aria-label="Page sections" data-en-aria="Page sections" data-id-aria="Bagian halaman">
-      <a href="#translate"><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg><span data-en="Translate" data-id="Terjemahkan">Translate</span></a>
+      <a href="#translate"><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg><span data-en="Translate" data-id="Terjemah">Translate</span></a>
+      <a href="#type"><svg class="i" aria-hidden="true"><use href="#i-type"/></svg><span data-en="Tester" data-id="Penguji">Tester</span></a>
       <a href="#styles"><svg class="i" aria-hidden="true"><use href="#i-spark"/></svg><span data-en="Styles" data-id="Gaya">Styles</span></a>
       <a href="#use"><svg class="i" aria-hidden="true"><use href="#i-download"/></svg><span data-en="Download" data-id="Unduh">Download</span></a>
       <a href="#chart"><svg class="i" aria-hidden="true"><use href="#i-book"/></svg><span data-en="Syllables" data-id="Suku kata">Syllables</span></a>
@@ -395,32 +408,24 @@ noscript p{color:var(--muted);font-size:.9rem}
 </header>
 
 <main id="top">
-  <section class="hero wrap">
+  <section class="hero wrap" id="translate">
     <div class="hero-grid">
-      <div>
+      <div class="hero-copy">
         <h1 class="title" aria-label="Incung">
           <span aria-hidden="true">I</span><span aria-hidden="true">n</span><span aria-hidden="true">c</span><span aria-hidden="true">u</span><span aria-hidden="true">n</span><span aria-hidden="true">g</span>
         </h1>
         <svg class="underline" viewBox="0 0 320 24" aria-hidden="true"><path d="M6 16 C 60 4, 110 22, 160 12 S 260 4, 314 14"/></svg>
         <p class="lede"><span data-en="Latin in." data-id="Latin masuk.">Latin in.</span> <b class="sw" data-en="Aksara out." data-id="Aksara keluar.">Aksara out.</b></p>
+      </div>
 
-        <div class="tester-card" id="type">
-          <p class="tlabel"><svg class="i" style="width:.9rem;height:.9rem"><use href="#i-spark"/></svg> <span data-en="type something" data-id="ketik sesuatu">type something</span></p>
-          <textarea id="tester" rows="1" lang="id" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Type Latin text to see Incung syllables" data-en-aria="Type Latin text to see Incung syllables" data-id-aria="Ketik teks Latin untuk melihat suku kata Incung" placeholder="type anything" data-en-ph="type anything" data-id-ph="ketik apa saja">halo, apa kabar?</textarea>
-          <div class="tools">
-            <div class="wseg" role="group" aria-label="Weight">
-              <button type="button" data-w="300" aria-pressed="false">Light</button>
-              <button type="button" data-w="400" aria-pressed="true">Regular</button>
-              <button type="button" data-w="700" aria-pressed="false">Bold</button>
-            </div>
-            <button class="pill" id="ital" type="button" aria-pressed="false"><em>i</em> Italic</button>
-            <span class="spacer"></span>
-            <button class="ibtn small" id="shuffle" type="button" aria-label="Try a random phrase" data-en-aria="Try a random phrase" data-id-aria="Coba frasa acak" title="Surprise me" data-en-title="Surprise me" data-id-title="Kejutkan aku">
-              <svg class="i"><use href="#i-shuffle"/></svg>
-            </button>
-            <button class="ibtn small" id="clear" type="button" aria-label="Clear the tester" data-en-aria="Clear the tester" data-id-aria="Bersihkan penguji" title="Clear" data-en-title="Clear" data-id-title="Bersihkan">
-              <svg class="i"><use href="#i-trash"/></svg>
-            </button>
+      <div class="hero-tool">
+        <div class="translator">
+          <label class="trlab" for="trin"><svg class="i" aria-hidden="true"><use href="#i-type"/></svg><span data-en="Type Latin here" data-id="Ketik Latin di sini">Type Latin here</span></label>
+          <textarea id="trin" rows="2" lang="id" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Latin text to show as Incung letters" data-en-aria="Latin text to show as Incung letters" data-id-aria="Teks Latin untuk ditampilkan sebagai huruf Incung">halo, apa kabar?
+kerinci, jambi</textarea>
+          <div aria-hidden="true">
+            <div class="thead"><span>latin</span><span>incung</span></div>
+            <div id="trout"></div>
           </div>
         </div>
 
@@ -451,16 +456,27 @@ noscript p{color:var(--muted);font-size:.9rem}
     </div>
   </div>
 
-  <section class="block wrap reveal" id="translate">
-    <div class="head"><span class="ico-badge" aria-hidden="true" style="background:var(--nila)"><svg><use href="#i-arrow"/></svg></span><h2 data-en="Translate" data-id="Terjemahkan">Translate</h2></div>
+  <section class="block wrap reveal" id="type">
+    <div class="head"><span class="ico-badge" aria-hidden="true"><svg><use href="#i-type"/></svg></span><h2 data-en="Type tester" data-id="Penguji ketik">Type tester</h2></div>
     <div class="body">
-      <p class="sub" data-en="Normal letters on the left, Incung on the right." data-id="Huruf biasa di kiri, Incung di kanan.">Normal letters on the left, Incung on the right.</p>
-      <div class="translator">
-        <textarea id="trin" rows="1" lang="id" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Latin text to show as Incung letters" data-en-aria="Latin text to show as Incung letters" data-id-aria="Teks Latin untuk ditampilkan sebagai huruf Incung">halo, apa kabar?
-kerinci, jambi</textarea>
-        <div aria-hidden="true">
-          <div class="thead"><span>latin</span><span>incung</span></div>
-          <div id="trout"></div>
+      <p class="sub" data-en="Type Latin and watch it turn into big Incung. Pick a weight or italic to compare styles." data-id="Ketik Latin dan lihat berubah menjadi Incung besar. Pilih ketebalan atau miring untuk membandingkan gaya.">Type Latin and watch it turn into big Incung. Pick a weight or italic to compare styles.</p>
+      <div class="tester-card">
+        <p class="tlabel"><svg class="i" style="width:.9rem;height:.9rem"><use href="#i-spark"/></svg> <span data-en="type something" data-id="ketik sesuatu">type something</span></p>
+        <textarea id="tester" rows="1" lang="id" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Type Latin text to see Incung syllables" data-en-aria="Type Latin text to see Incung syllables" data-id-aria="Ketik teks Latin untuk melihat suku kata Incung" placeholder="type anything" data-en-ph="type anything" data-id-ph="ketik apa saja">halo, apa kabar?</textarea>
+        <div class="tools">
+          <div class="wseg" role="group" aria-label="Weight" data-en-aria="Weight" data-id-aria="Ketebalan">
+            <button type="button" data-w="300" aria-pressed="false" data-en="Light" data-id="Tipis">Light</button>
+            <button type="button" data-w="400" aria-pressed="true" data-en="Regular" data-id="Reguler">Regular</button>
+            <button type="button" data-w="700" aria-pressed="false" data-en="Bold" data-id="Tebal">Bold</button>
+          </div>
+          <button class="pill" id="ital" type="button" aria-pressed="false"><em>i</em> <span data-en="Italic" data-id="Miring">Italic</span></button>
+          <span class="spacer"></span>
+          <button class="ibtn small" id="shuffle" type="button" aria-label="Try a random phrase" data-en-aria="Try a random phrase" data-id-aria="Coba frasa acak" title="Surprise me" data-en-title="Surprise me" data-id-title="Kejutkan aku">
+            <svg class="i"><use href="#i-shuffle"/></svg>
+          </button>
+          <button class="ibtn small" id="clear" type="button" aria-label="Clear the tester" data-en-aria="Clear the tester" data-id-aria="Bersihkan penguji" title="Clear" data-en-title="Clear" data-id-title="Bersihkan">
+            <svg class="i"><use href="#i-trash"/></svg>
+          </button>
         </div>
       </div>
     </div>
@@ -469,7 +485,7 @@ kerinci, jambi</textarea>
   <section class="block wrap reveal" id="styles">
     <div class="head"><span class="ico-badge" aria-hidden="true"><svg><use href="#i-spark"/></svg></span><h2 data-en="Six styles" data-id="Enam gaya">Six styles</h2></div>
     <div class="body">
-      <p class="sub" data-en="Same syllables, six flavours. Hover to play." data-id="Suku kata yang sama, enam rasa. Arahkan kursor untuk bermain.">Same syllables, six flavours. Hover to play.</p>
+      <p class="sub" data-en="The same sample rendered in all six styles." data-id="Sampel yang sama dalam keenam gaya.">The same sample rendered in all six styles.</p>
       <div class="stiles">
         <article class="stile"><span class="smp" style="font-weight:300">kerinci jambi</span><span class="lbl"><svg class="wd" viewBox="0 0 20 20"><circle cx="10" cy="10" r="6" stroke-width="1.1"/></svg>Light</span></article>
         <article class="stile it"><span class="smp" style="font-weight:300;font-style:italic">kerinci jambi</span><span class="lbl"><svg class="wd" viewBox="0 0 20 20"><circle cx="10" cy="10" r="6" stroke-width="1.1"/></svg>Light Italic</span></article>
@@ -512,7 +528,7 @@ kerinci, jambi</textarea>
       <p class="sub" data-en="Tap one to drop it into the tester." data-id="Ketuk satu untuk memasukkannya ke penguji.">Tap one to drop it into the tester.</p>
       <div class="syl" id="syl"></div>
       <noscript><p data-en="The syllable chart needs JavaScript." data-id="Bagan suku kata membutuhkan JavaScript.">The syllable chart needs JavaScript.</p></noscript>
-      <div class="extra" aria-label="Special spellings">
+      <div class="extra" aria-label="Special spellings" data-en-aria="Special spellings" data-id-aria="Ejaan khusus">
         <span class="chip"><code>kh</code> → k</span>
         <span class="chip"><code>sy</code> → s</span>
         <span class="chip"><code>f</code> <code>v</code> → p</span>
