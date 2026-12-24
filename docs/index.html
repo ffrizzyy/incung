@@ -101,39 +101,27 @@ header{position:sticky;top:0;z-index:30;border-bottom:2px solid var(--ink);
 
 /* ---------- hero ---------- */
 .hero{position:relative;z-index:1;padding-top:clamp(1.5rem,3.4vw,2.7rem);padding-bottom:clamp(1.8rem,4vw,3rem)}
-.hero-grid{display:grid;gap:1.25rem;grid-template-columns:minmax(0,1fr)}
-.hero-tool{min-width:0}
-@media(min-width:62rem){
-  .hero-grid{grid-template-columns:minmax(0,1.2fr) minmax(17rem,.8fr);gap:2rem;align-items:start}
-  .hero-copy{grid-column:1;grid-row:1}
-  .hero-grid .sotm{grid-column:2;grid-row:1}
-  .hero-tool{grid-column:1/-1;grid-row:2}
-}
-.title{font-family:var(--display);font-weight:700;font-size:clamp(4.2rem,14vw,9rem);
+.title{font-family:var(--display);font-weight:700;font-size:clamp(3.4rem,10vw,7rem);
   line-height:.88;letter-spacing:-.035em;margin:0 0 .3rem;display:flex}
 .title span{display:inline-block;transition:transform .3s cubic-bezier(.2,1.8,.4,1)}
 .title span:nth-child(odd){transform:rotate(-1.2deg)}
 .title span:hover{transform:translateY(-12px) rotate(-7deg)}
 .title span:nth-child(even):hover{transform:translateY(-12px) rotate(7deg)}
-.underline{display:block;width:min(20rem,62%);margin:-.4rem 0 .8rem}
+.underline{display:block;width:min(17rem,60%);margin:-.3rem 0 1.3rem}
 .underline path{stroke:var(--coral);stroke-width:10;fill:none;stroke-linecap:round;
   stroke-dasharray:420;stroke-dashoffset:420;animation:draw 1.1s .35s cubic-bezier(.6,0,.2,1) forwards}
 @keyframes draw{to{stroke-dashoffset:0}}
-.lede{margin:0 0 1.15rem;font-size:clamp(1.05rem,2.4vw,1.35rem);color:var(--muted)}
-.lede b{color:var(--ink)}
-.lede .sw{display:inline-block;color:var(--nila);font-weight:700;animation:sway 3.2s ease-in-out infinite}
-@keyframes sway{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
 
 .tester-card{background:var(--card);border:2px solid var(--ink);border-radius:calc(var(--r) + 6px);
   box-shadow:10px 10px 0 var(--gold);padding:1rem 1.05rem;
   transition:transform .3s cubic-bezier(.2,1.6,.4,1),box-shadow .3s}
 .tester-card:focus-within{transform:translateY(-3px) rotate(-.4deg);box-shadow:12px 12px 0 var(--coral)}
-.tlabel{display:flex;align-items:center;gap:.4rem;font:600 .68rem var(--ui);letter-spacing:.12em;
-  text-transform:uppercase;color:var(--muted);margin:0 0 .2rem}
+.tlabel{display:flex;align-items:center;gap:.4rem;font:700 .74rem var(--ui);letter-spacing:.1em;
+  text-transform:uppercase;color:var(--ink);margin:0 0 .2rem}
+.tlabel .i{width:.95rem;height:.95rem}
 #tester{display:block;width:100%;margin:0;padding:.15em 0;border:0;background:transparent;
   color:var(--ink);font-family:"Incung",var(--ui);font-size:clamp(2.6rem,8.6vw,5.6rem);
   line-height:1.08;resize:none;overflow:hidden;caret-color:var(--coral)}
-#tester::placeholder{color:var(--line)}
 .tools{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem;margin-top:.7rem;
   padding-top:.8rem;border-top:1.5px dashed var(--line)}
 .wseg{display:inline-flex;gap:2px;padding:3px;border:2px solid var(--ink);border-radius:999px;background:var(--paper)}
@@ -149,34 +137,11 @@ header{position:sticky;top:0;z-index:30;border-bottom:2px solid var(--ink);
 .pill em{font-family:var(--display);font-style:italic;font-size:1rem;line-height:1}
 .spacer{flex:1}
 .ibtn.small{width:2.4rem;height:2.4rem}
-.chips{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:1rem}
 .chip{border:1.5px solid var(--line);border-radius:999px;padding:.24rem .6rem;
   font:500 .74rem var(--ui);color:var(--muted)}
 .chip code{font-family:var(--ui);font-weight:700;color:var(--ink);background:rgba(243,179,43,.28);
   padding:0 .25rem;border-radius:.3rem}
-
-/* ---------- syllable of the moment ---------- */
-.sotm{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;
-  gap:.35rem;min-height:17rem;padding:1.5rem;border:2px solid var(--ink);
-  border-radius:calc(var(--r) + 8px);background:var(--gold);color:#211E15;
-  box-shadow:10px 10px 0 var(--nila);cursor:pointer;overflow:hidden;
-  transform:rotate(1.2deg);transition:transform .3s cubic-bezier(.2,1.6,.4,1)}
-.sotm:hover{transform:rotate(-1deg) translateY(-4px)}
-.sotm .spark{position:absolute;color:#211E15;opacity:.55}
-.sotm .spark svg{width:100%;height:100%;fill:currentColor;stroke:none}
-.spark.s1{width:1.4rem;height:1.4rem;top:12%;left:10%;animation:twinkle 2.6s ease-in-out infinite}
-.spark.s2{width:.9rem;height:.9rem;top:20%;right:14%;animation:twinkle 2.2s .4s ease-in-out infinite}
-.spark.s3{width:1.1rem;height:1.1rem;bottom:16%;left:18%;animation:twinkle 2.9s .8s ease-in-out infinite}
-.spark.s4{width:.7rem;height:.7rem;bottom:24%;right:10%;animation:twinkle 2.4s 1.1s ease-in-out infinite}
-@keyframes twinkle{0%,100%{transform:scale(.7) rotate(0);opacity:.35}50%{transform:scale(1.15) rotate(20deg);opacity:.8}}
-.sotm .big{font-family:"Incung";font-size:clamp(4.6rem,11vw,7.4rem);line-height:1;color:#211E15}
-.sotm.pop .big{animation:pop .38s cubic-bezier(.2,1.8,.4,1)}
 @keyframes pop{0%{transform:scale(.5) rotate(-8deg);opacity:.2}60%{transform:scale(1.08) rotate(2deg);opacity:1}100%{transform:scale(1) rotate(0)}}
-.sotm .rd{font:700 .72rem var(--ui);letter-spacing:.18em;text-transform:uppercase;
-  color:rgba(33,30,21,.62);margin-top:.2rem}
-.sotm .kicker{position:absolute;top:.8rem;left:50%;transform:translateX(-50%) rotate(-2deg);
-  font:700 .6rem var(--ui);letter-spacing:.16em;text-transform:uppercase;
-  border:1.5px solid rgba(33,30,21,.5);border-radius:999px;padding:.18rem .55rem;color:rgba(33,30,21,.72)}
 
 /* ---------- sections ---------- */
 section.block{padding-top:clamp(2.4rem,5vw,3.9rem);padding-bottom:clamp(2.4rem,5vw,3.9rem)}
@@ -185,7 +150,7 @@ h2{font-family:var(--display);font-weight:700;font-size:clamp(1.55rem,3.4vw,2.2r
   letter-spacing:-.015em;line-height:1.1}
 .sub{color:var(--muted);font-size:.92rem;margin:0 0 1rem}
 .ico-badge{width:2.25rem;height:2.25rem;display:grid;place-items:center;flex:0 0 auto;
-  border:2px solid var(--ink);border-radius:10px;background:var(--coral);color:#fff;
+  border:2px solid var(--ink);border-radius:10px;background:var(--gold);color:#211E15;
   box-shadow:2px 2px 0 var(--ink)}
 .ico-badge svg{width:1.05rem;height:1.05rem;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 @media(min-width:78rem){
@@ -197,16 +162,11 @@ h2{font-family:var(--display);font-weight:700;font-size:clamp(1.55rem,3.4vw,2.2r
   .block .head h2{font-size:clamp(1.45rem,2.2vw,1.9rem)}
 }
 
-/* ---------- marquee ---------- */
-.strip{border-block:2px solid var(--ink);background:var(--card);overflow:hidden;padding:.45rem 0}
-.strip .track{display:flex;width:max-content;animation:scroll 30s linear infinite}
-.strip:hover .track{animation-play-state:paused}
-.strip span{display:block;font-family:"Incung";font-size:clamp(1.7rem,4.5vw,2.7rem);
-  line-height:1.2;white-space:nowrap;padding-right:3rem}
-@keyframes scroll{to{transform:translateX(-50%)}}
-
 /* ---------- styles ---------- */
-.stiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(10rem,1fr));gap:.9rem}
+.stiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.9rem}
+@media(min-width:48rem){
+  .stiles{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
 .stile{border:2px solid var(--ink);border-radius:var(--r);background:var(--card);
   padding:1rem 1.05rem;box-shadow:5px 5px 0 var(--line);container-type:inline-size;
   transition:transform .28s cubic-bezier(.2,1.6,.4,1),box-shadow .28s}
@@ -333,7 +293,6 @@ noscript p{color:var(--muted);font-size:.9rem}
   .nav a{font-size:.6rem;padding-left:.1rem;padding-right:.1rem}
   .head{gap:.5rem}
   .hero{padding-top:1.25rem}
-  .hero-grid{gap:1rem}
 }
 @media(max-width:22rem){
   .hactions{gap:.2rem}
@@ -351,7 +310,7 @@ noscript p{color:var(--muted);font-size:.9rem}
 </style>
 </head>
 <body>
-<a class="skip" href="#type"><span data-en="Skip to the type tester" data-id="Lewati ke penguji ketik">Skip to the type tester</span></a>
+<a class="skip" href="#translate"><span data-en="Skip to content" data-id="Lewati ke konten">Skip to content</span></a>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></symbol>
@@ -395,9 +354,6 @@ noscript p{color:var(--muted);font-size:.9rem}
         <button type="button" data-lang="en" aria-pressed="true" lang="en">EN</button>
         <button type="button" data-lang="id" aria-pressed="false" lang="id">ID</button>
       </div>
-      <a class="ibtn" href="https://github.com/ffrizzyy/incung/releases/latest" aria-label="Download fonts" data-en-aria="Download fonts" data-id-aria="Unduh font" title="Download fonts" data-en-title="Download fonts" data-id-title="Unduh font">
-        <svg class="i"><use href="#i-download"/></svg>
-      </a>
       <a class="ibtn" href="https://github.com/ffrizzyy/incung" aria-label="GitHub repository" data-en-aria="GitHub repository" data-id-aria="Repositori GitHub" title="GitHub">
         <svg class="i"><use href="#i-github"/></svg>
       </a>
@@ -410,60 +366,28 @@ noscript p{color:var(--muted);font-size:.9rem}
 
 <main id="top">
   <section class="hero wrap" id="translate">
-    <div class="hero-grid">
-      <div class="hero-copy">
-        <h1 class="title" aria-label="Incung">
-          <span aria-hidden="true">I</span><span aria-hidden="true">n</span><span aria-hidden="true">c</span><span aria-hidden="true">u</span><span aria-hidden="true">n</span><span aria-hidden="true">g</span>
-        </h1>
-        <svg class="underline" viewBox="0 0 320 24" aria-hidden="true"><path d="M6 16 C 60 4, 110 22, 160 12 S 260 4, 314 14"/></svg>
-        <p class="lede"><span data-en="Latin in." data-id="Latin masuk.">Latin in.</span> <b class="sw" data-en="Aksara out." data-id="Aksara keluar.">Aksara out.</b></p>
-      </div>
+    <h1 class="title" aria-label="Incung">
+      <span aria-hidden="true">I</span><span aria-hidden="true">n</span><span aria-hidden="true">c</span><span aria-hidden="true">u</span><span aria-hidden="true">n</span><span aria-hidden="true">g</span>
+    </h1>
+    <svg class="underline" viewBox="0 0 320 24" aria-hidden="true"><path d="M6 16 C 60 4, 110 22, 160 12 S 260 4, 314 14"/></svg>
 
-      <div class="hero-tool">
-        <div class="translator">
-          <label class="trlab" for="trin"><svg class="i" aria-hidden="true"><use href="#i-type"/></svg><span data-en="Type Latin here" data-id="Ketik Latin di sini">Type Latin here</span></label>
-          <textarea id="trin" rows="2" lang="id" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Latin text to show as Incung letters" data-en-aria="Latin text to show as Incung letters" data-id-aria="Teks Latin untuk ditampilkan sebagai huruf Incung">halo, apa kabar?
+    <div class="translator">
+      <label class="trlab" for="trin"><svg class="i" aria-hidden="true"><use href="#i-type"/></svg><span data-en="Type Latin here" data-id="Ketik Latin di sini">Type Latin here</span></label>
+      <textarea id="trin" rows="2" lang="id" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Latin text to show as Incung letters" data-en-aria="Latin text to show as Incung letters" data-id-aria="Teks Latin untuk ditampilkan sebagai huruf Incung">halo, apa kabar?
 kerinci, jambi</textarea>
-          <div aria-hidden="true">
-            <div class="thead"><span>latin</span><span>incung</span></div>
-            <div id="trout"></div>
-          </div>
-        </div>
-
-        <div class="chips" aria-hidden="true">
-          <span class="chip"><code>ka</code> <span data-en="syllable" data-id="suku kata">syllable</span></span>
-          <span class="chip"><code>nga</code> <span data-en="nasal" data-id="nasal">nasal</span></span>
-          <span class="chip"><code>kabar</code> <span data-en="final r" data-id="r akhir">final r</span></span>
-          <span class="chip"><code>2026</code> <span data-en="digits" data-id="angka">digits</span></span>
-        </div>
-      </div>
-
-      <div class="sotm pop" id="sotm" role="button" tabindex="0" aria-label="Syllable of the moment. Click for another." data-en-aria="Syllable of the moment. Click for another." data-id-aria="Suku kata saat ini. Klik untuk lainnya.">
-        <span class="kicker" aria-hidden="true" data-en="of the moment" data-id="saat ini">of the moment</span>
-        <span class="spark s1" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2l2.3 6.7L21 11l-6.7 2.3L12 20l-2.3-6.7L3 11l6.7-2.3z"/></svg></span>
-        <span class="spark s2" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2l2.3 6.7L21 11l-6.7 2.3L12 20l-2.3-6.7L3 11l6.7-2.3z"/></svg></span>
-        <span class="spark s3" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2l2.3 6.7L21 11l-6.7 2.3L12 20l-2.3-6.7L3 11l6.7-2.3z"/></svg></span>
-        <span class="spark s4" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2l2.3 6.7L21 11l-6.7 2.3L12 20l-2.3-6.7L3 11l6.7-2.3z"/></svg></span>
-        <span class="big" aria-hidden="true">ka</span>
-        <span class="rd">ka</span>
+      <div aria-hidden="true">
+        <div class="thead"><span>latin</span><span>incung</span></div>
+        <div id="trout"></div>
       </div>
     </div>
   </section>
 
-  <div class="strip" aria-hidden="true">
-    <div class="track">
-      <span>0123456789 . , : ; ! ? - ( ) [ ] / ' " – — …</span>
-      <span>0123456789 . , : ; ! ? - ( ) [ ] / ' " – — …</span>
-    </div>
-  </div>
-
   <section class="block wrap reveal" id="type">
     <div class="head"><span class="ico-badge" aria-hidden="true"><svg><use href="#i-type"/></svg></span><h2 data-en="Type tester" data-id="Penguji ketik">Type tester</h2></div>
     <div class="body">
-      <p class="sub" data-en="Type Latin and watch it turn into big Incung. Pick a weight or italic to compare styles." data-id="Ketik Latin dan lihat berubah menjadi Incung besar. Pilih ketebalan atau miring untuk membandingkan gaya.">Type Latin and watch it turn into big Incung. Pick a weight or italic to compare styles.</p>
       <div class="tester-card">
-        <p class="tlabel"><svg class="i" style="width:.9rem;height:.9rem"><use href="#i-spark"/></svg> <span data-en="type something" data-id="ketik sesuatu">type something</span></p>
-        <textarea id="tester" rows="1" lang="id" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Type Latin text to see Incung syllables" data-en-aria="Type Latin text to see Incung syllables" data-id-aria="Ketik teks Latin untuk melihat suku kata Incung" placeholder="type anything" data-en-ph="type anything" data-id-ph="ketik apa saja">halo, apa kabar?</textarea>
+        <p class="tlabel"><svg class="i" aria-hidden="true"><use href="#i-spark"/></svg> <span data-en="Type Latin" data-id="Ketik Latin">Type Latin</span></p>
+        <textarea id="tester" rows="1" lang="id" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Type Latin text to see Incung syllables" data-en-aria="Type Latin text to see Incung syllables" data-id-aria="Ketik teks Latin untuk melihat suku kata Incung">halo, apa kabar?</textarea>
         <div class="tools">
           <div class="wseg" role="group" aria-label="Weight" data-en-aria="Weight" data-id-aria="Ketebalan">
             <button type="button" data-w="300" aria-pressed="false" data-en="Light" data-id="Tipis">Light</button>
@@ -484,9 +408,8 @@ kerinci, jambi</textarea>
   </section>
 
   <section class="block wrap reveal" id="styles">
-    <div class="head"><span class="ico-badge" aria-hidden="true"><svg><use href="#i-spark"/></svg></span><h2 data-en="Six styles" data-id="Enam gaya">Six styles</h2></div>
+    <div class="head"><span class="ico-badge" aria-hidden="true"><svg><use href="#i-spark"/></svg></span><h2 data-en="Styles" data-id="Gaya">Styles</h2></div>
     <div class="body">
-      <p class="sub" data-en="The same sample rendered in all six styles." data-id="Sampel yang sama dalam keenam gaya.">The same sample rendered in all six styles.</p>
       <div class="stiles">
         <article class="stile"><span class="smp" style="font-weight:300">kerinci jambi</span><span class="lbl"><svg class="wd" viewBox="0 0 20 20"><circle cx="10" cy="10" r="6" stroke-width="1.1"/></svg>Light</span></article>
         <article class="stile it"><span class="smp" style="font-weight:300;font-style:italic">kerinci jambi</span><span class="lbl"><svg class="wd" viewBox="0 0 20 20"><circle cx="10" cy="10" r="6" stroke-width="1.1"/></svg>Light Italic</span></article>
@@ -499,9 +422,8 @@ kerinci, jambi</textarea>
   </section>
 
   <section class="block wrap reveal" id="use">
-    <div class="head"><span class="ico-badge" aria-hidden="true" style="background:var(--nila)"><svg><use href="#i-download"/></svg></span><h2 data-en="Grab it" data-id="Dapatkan">Grab it</h2></div>
+    <div class="head"><span class="ico-badge" aria-hidden="true"><svg><use href="#i-download"/></svg></span><h2 data-en="Download" data-id="Unduh">Download</h2></div>
     <div class="body">
-      <p class="sub" data-en="Free to use, share and remix." data-id="Gratis untuk dipakai, dibagikan, dan dimodifikasi.">Free to use, share and remix.</p>
       <div class="acts">
         <a class="act t-gold" href="https://github.com/ffrizzyy/incung/releases/latest">
           <span class="badge"><svg><use href="#i-download"/></svg></span>
@@ -524,7 +446,7 @@ kerinci, jambi</textarea>
   </section>
 
   <section class="block wrap reveal" id="chart">
-    <div class="head"><span class="ico-badge" aria-hidden="true" style="background:var(--gold);color:#211E15"><svg><use href="#i-arrow"/></svg></span><h2 data-en="Syllables" data-id="Suku kata">Syllables</h2></div>
+    <div class="head"><span class="ico-badge" aria-hidden="true"><svg><use href="#i-arrow"/></svg></span><h2 data-en="Syllables" data-id="Suku kata">Syllables</h2></div>
     <div class="body">
       <p class="sub" data-en="Tap one to drop it into the tester." data-id="Ketuk satu untuk memasukkannya ke penguji.">Tap one to drop it into the tester.</p>
       <div class="syl" id="syl"></div>
@@ -648,34 +570,6 @@ kerinci, jambi</textarea>
     clearInterval(typer);t.value='';fit();t.focus();
   });
   t.addEventListener('input',function(){clearInterval(typer)});
-
-  /* syllable of the moment */
-  var syllables=['ka','ki','ku','ke','ko','nga','ngi','ngu','nge','ngo','nya','ngka','ngga','nca','nja','nda','mba','mpa'];
-  var si=0;
-  var sotm=document.getElementById('sotm');
-  var big=sotm.querySelector('.big'), rd=sotm.querySelector('.rd');
-  function showSyllable(n){
-    si=(n+syllables.length)%syllables.length;
-    big.textContent=syllables[si];
-    rd.textContent=syllables[si];
-    sotm.classList.remove('pop');
-    void sotm.offsetWidth;
-    sotm.classList.add('pop');
-  }
-  var paused=false,timer=null;
-  function startCarousel(){
-    if(rm||timer)return;
-    timer=setInterval(function(){if(!paused)showSyllable(si+1)},1700);
-  }
-  startCarousel();
-  sotm.addEventListener('click',function(){showSyllable(si+1)});
-  sotm.addEventListener('keydown',function(e){
-    if(e.key==='Enter'||e.key===' '){e.preventDefault();showSyllable(si+1)}
-  });
-  sotm.addEventListener('pointerenter',function(){paused=true});
-  sotm.addEventListener('pointerleave',function(){paused=false});
-  sotm.addEventListener('focus',function(){paused=true});
-  sotm.addEventListener('blur',function(){paused=false});
 
   /* syllabary */
   var V=['a','i','u','e','o'];
