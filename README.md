@@ -10,12 +10,15 @@ An open-source font for the **Incung (Kerinci) script**, the traditional script 
 ![Incung specimen](docs/specimen.png)
 
 - **Try it:** [translator, type tester and syllable chart](https://ffrizzyy.github.io/incung/) (English and Indonesian)
+- **Write:** [Incung Writer](https://ffrizzyy.github.io/incung/editor/), a local-first editor with formatting, syllable picker, print/PDF, HTML and Word export
 - **Download:** [latest release](https://github.com/ffrizzyy/incung/releases/latest)
 - **License:** [SIL Open Font License 1.1](OFL.txt), free for personal and commercial use
 
 ![The translator on ffrizzyy.github.io/incung — Latin text typed above, each line shown in Latin beside its Incung, with the type tester below](docs/screenshots/site.jpg)
 
 The site opens with the translator: type Latin and each line appears in Latin beside its Incung. Below it are a type tester covering all six styles, download links and a clickable syllable chart. The whole page can be switched between English and Indonesian.
+
+The hero button opens **Incung Writer** (`editor/`), a word processor for writing in Incung. It has a formatting toolbar, an A4 page view with print/PDF, a syllable picker, a Latin source mode, find and replace, and autosaved documents stored in the browser. A per-selection toggle renders any run as ordinary Latin instead of Incung, and documents can be exported as HTML or Word (`.docx`).
 
 ## What is in the font
 
@@ -76,6 +79,14 @@ python scripts/build.py
 ```
 
 Edit `config.json` to change the designer name, URLs, version or vendor ID before building. The script adds the digits and punctuation (outlines are defined in `scripts/glyphs.py`), writes the metadata, and exports `fonts/otf`, `fonts/ttf`, `fonts/webfonts` and `docs/fonts`.
+
+Incung Writer is a separate Vite + React app in `editor/`. Build it into `docs/editor/` with:
+
+```sh
+cd editor
+npm install
+npm run build
+```
 
 ## Contributing
 
